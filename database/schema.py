@@ -1,0 +1,26 @@
+SCHEMA_SQL = r"""
+CREATE TABLE IF NOT EXISTS projects (
+ id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, period TEXT NOT NULL,
+ created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS risks (
+ id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, title TEXT NOT NULL,
+ score INTEGER, control_desc TEXT
+);
+CREATE TABLE IF NOT EXISTS workpapers (
+ id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, risk_id INTEGER,
+ title TEXT NOT NULL, procedure TEXT, result TEXT, status TEXT DEFAULT 'پیش‌نویس'
+);
+CREATE TABLE IF NOT EXISTS findings (
+ id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, workpaper_id INTEGER,
+ title TEXT NOT NULL, severity TEXT, action_text TEXT, owner TEXT, status TEXT DEFAULT 'باز'
+);
+CREATE TABLE IF NOT EXISTS trial_balance (
+ id INTEGER PRIMARY KEY AUTOINCREMENT, project_id INTEGER NOT NULL, account_code TEXT,
+ account_name TEXT NOT NULL, debit REAL NOT NULL DEFAULT 0, credit REAL NOT NULL DEFAULT 0,
+ net REAL NOT NULL DEFAULT 0, flags TEXT NOT NULL DEFAULT '', imported_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+"""
+
+def initialize(conn):
+    conn.executescript(SCHEMA_SQL)

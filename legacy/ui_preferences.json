@@ -1,0 +1,18 @@
+{
+  "theme": "light",
+  "font_family": "Vazirmatn",
+  "font_size": 10,
+  "sidebar_side": "right",
+  "sidebar_width": 266,
+  "visual_designer": {
+    "sidebar_width": 272,
+    "nav_spacing": 2,
+    "sidebar_bg": "#1B2A3A",
+    "accent": "#0F6B78",
+    "nav_text": "#F3F6F8",
+    "font_size": 10,
+    "orders": {},
+    "theme_name": "کلاسیک سازمانی"
+  },
+  "workspace_docking": null
+}
