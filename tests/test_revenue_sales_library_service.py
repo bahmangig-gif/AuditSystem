@@ -72,6 +72,31 @@ class RevenueSalesLibraryServiceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "پرونده"):
             self.service.create_engagement_snapshot(999999)
 
+    def test_selected_risks_and_controls_attach_to_existing_project_centers_idempotently(self):
+        self.service.install_catalog()
+        selected = {
+            "risks": ["SAL-R001", "SAL-R002"],
+            "controls": ["SAL-C001", "SAL-C004"],
+        }
+        first = self.service.attach_to_project(self.project_id, selected, actor="tester")
+        second = self.service.attach_to_project(self.project_id, selected, actor="tester")
+        self.assertEqual(first["created_risks"], 2)
+        self.assertEqual(first["created_controls"], 2)
+        self.assertEqual(second["created_risks"], 0)
+        self.assertEqual(second["created_controls"], 0)
+        self.assertEqual(first["risk_ids"], second["risk_ids"])
+        self.assertEqual(first["control_ids"], second["control_ids"])
+        with connect(self.db) as conn:
+            self.assertEqual(conn.execute(
+                "SELECT COUNT(*) FROM risks WHERE project_id=?", (self.project_id,)
+            ).fetchone()[0], 2)
+            self.assertEqual(conn.execute(
+                "SELECT COUNT(*) FROM internal_controls WHERE project_id=?", (self.project_id,)
+            ).fetchone()[0], 2)
+            self.assertEqual(conn.execute(
+                "SELECT COUNT(*) FROM control_risk_links WHERE project_id=?", (self.project_id,)
+            ).fetchone()[0], 3)
+
     def test_existing_package_version_cannot_be_replaced_with_different_content(self):
         catalog = load_catalog()
         self.service.install_catalog(catalog)
