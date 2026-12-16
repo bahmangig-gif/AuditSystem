@@ -74,11 +74,14 @@ def build_engagement_snapshot(catalog: dict[str, Any], selected_ids: dict[str, l
             raise ValueError(f"Unknown {collection} identifiers: {sorted(unknown)}")
         selected[collection] = chosen
         snapshot[collection] = [item for item in snapshot[collection] if item["id"] in chosen]
-    snapshot["risk_control_links"] = [
-        link for link in snapshot.get("risk_control_links", [])
-        if link["risk_id"] in selected["risks"]
-        and set(link["control_ids"]).issubset(selected["controls"])
-    ]
+    filtered_links = []
+    for link in snapshot.get("risk_control_links", []):
+        if link["risk_id"] not in selected["risks"]:
+            continue
+        selected_controls = [code for code in link["control_ids"] if code in selected["controls"]]
+        if selected_controls:
+            filtered_links.append({**link, "control_ids": selected_controls})
+    snapshot["risk_control_links"] = filtered_links
     snapshot["snapshot_kind"] = "ENGAGEMENT_CONTENT_SNAPSHOT"
     snapshot["library_package_version"] = catalog.get("version")
     return snapshot
@@ -253,21 +256,24 @@ class RevenueSalesLibraryService:
     def create_engagement_snapshot(self, project_id: int, selected_ids=None, created_by="") -> dict[str, Any]:
         """Persist a frozen selection for an existing audit project."""
         ensure_schema(self.db_path)
-        catalog = load_catalog()
-        snapshot = build_engagement_snapshot(catalog, selected_ids or {})
-        payload = _canonical_json(snapshot)
-        digest = _sha256(payload)
+        ensure_schema(self.db_path)
         with connect(self.db_path) as conn:
             if not conn.execute("SELECT 1 FROM projects WHERE id=?", (project_id,)).fetchone():
                 raise ValueError("پرونده حسابرسی معتبر نیست.")
             package = conn.execute(
-                """SELECT p.id,v.id FROM audit_library_packages p
+                """SELECT p.id,v.id,v.content_json,v.content_hash FROM audit_library_packages p
                    JOIN audit_library_package_versions v ON v.package_id=p.id
-                   WHERE p.package_code=? AND v.version=?""",
-                (catalog["package_id"], str(catalog.get("version", "1.0.0"))),
+                   WHERE p.package_code=? ORDER BY v.id DESC LIMIT 1""",
+                ("PKG-FIN-SALES-001",),
             ).fetchone()
             if not package:
                 raise ValueError("ابتدا نسخه کتابخانه را در پایگاه داده نصب کنید.")
+            catalog = json.loads(package[2])
+            if _sha256(_canonical_json(catalog)) != package[3]:
+                raise ValueError("یکپارچگی محتوای نسخه نصب‌شده کتابخانه تأیید نشد.")
+            snapshot = build_engagement_snapshot(catalog, selected_ids or {})
+            payload = _canonical_json(snapshot)
+            digest = _sha256(payload)
             cur = conn.execute(
                 """INSERT INTO audit_library_engagement_snapshots
                    (project_id,package_version_id,snapshot_hash,snapshot_json,created_by)
