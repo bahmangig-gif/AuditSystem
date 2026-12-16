@@ -28,3 +28,4 @@ The application already contains Checklist Center, Template Center, Risk Center,
 4. **Completed in feature branch:** immutable engagement snapshots pinned to the installed package version.
 5. **Completed:** five focused persistence/integration tests pass in GitHub Actions (Python 3.11).
 6. **Outstanding:** full UI workflow through the existing desktop screens, full-suite/UI regression testing, approval/publishing workflow for this package, and methodology review of reconstructed checklist wording and paragraph-level references.
+7. **Repository UI blocker:** both the current feature branch and its `main` base contain no tracked `ui/views/` files, while `legacy/audit_app.py` imports numerous `ui.views.*` modules. The existing desktop view layer must be restored before safely wiring and regression-testing a new library screen.
