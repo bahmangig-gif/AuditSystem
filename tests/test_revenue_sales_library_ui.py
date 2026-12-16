@@ -27,7 +27,7 @@ class RevenueSalesLibraryUiSmokeTests(unittest.TestCase):
     def test_workspace_renders_catalog_and_executes_project_workflow(self):
         expected = {
             "processes": 9,
-            "risks": 32,
+            "risks": 33,
             "controls": 32,
             "checklists": 6,
             "procedures": 20,
