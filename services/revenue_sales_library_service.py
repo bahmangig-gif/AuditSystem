@@ -137,7 +137,7 @@ class RevenueSalesLibraryService:
             ).fetchone()
             if version:
                 if version[1] != digest:
-                    raise ValueError("This package version already exists with different content; create a new version.")
+                    raise ValueError("این نسخه از بسته با محتوای دیگری قبلاً ثبت شده است؛ برای تغییر محتوا باید نسخه جدید ایجاد شود.")
                 version_id = version[0]
                 return {"package_id": package_id, "package_version_id": version_id,
                         "content_hash": digest, "created": False}
