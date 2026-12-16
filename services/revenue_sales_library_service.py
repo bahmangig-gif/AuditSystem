@@ -253,6 +253,139 @@ class RevenueSalesLibraryService:
             )
         return template_id
 
+    def attach_to_project(self, project_id: int, selected_ids=None, actor="") -> dict[str, Any]:
+        """Create project-scoped risk/control records using the application's existing services."""
+        ensure_schema(self.db_path)
+        from services.risk_catalog_service import RiskCatalogService
+        from services.internal_control_service import InternalControlService
+        from services.planning_integration_service import PlanningIntegrationService
+
+        with connect(self.db_path) as conn:
+            package = conn.execute(
+                """SELECT p.id,v.id,v.content_json,v.content_hash FROM audit_library_packages p
+                   JOIN audit_library_package_versions v ON v.package_id=p.id
+                   WHERE p.package_code=? ORDER BY v.id DESC LIMIT 1""",
+                ("PKG-FIN-SALES-001",),
+            ).fetchone()
+            if not package:
+                raise ValueError("ابتدا نسخه کتابخانه را در پایگاه داده نصب کنید.")
+            catalog = json.loads(package[2])
+            if _sha256(_canonical_json(catalog)) != package[3]:
+                raise ValueError("یکپارچگی محتوای نسخه نصب‌شده کتابخانه تأیید نشد.")
+            if not conn.execute("SELECT 1 FROM projects WHERE id=?", (project_id,)).fetchone():
+                raise ValueError("پرونده حسابرسی معتبر نیست.")
+
+        selected_ids = selected_ids or {}
+        risk_items = {item["id"]: item for item in catalog["risks"]}
+        control_items = {item["id"]: item for item in catalog["controls"]}
+        risk_codes = selected_ids.get("risks", [
+            code for code, item in risk_items.items() if item.get("status") == "ACTIVE"
+        ])
+        control_codes = selected_ids.get("controls", [
+            code for code, item in control_items.items() if item.get("status") == "ACTIVE"
+        ])
+        if set(risk_codes) - set(risk_items) or set(control_codes) - set(control_items):
+            raise ValueError("انتخاب شامل شناسه‌ای خارج از نسخه نصب‌شده کتابخانه است.")
+        if any(risk_items[code].get("status") != "ACTIVE" for code in risk_codes):
+            raise ValueError("ریسک منسوخ‌شده قابل افزودن به پرونده جدید نیست.")
+        if any(control_items[code].get("status") != "ACTIVE" for code in control_codes):
+            raise ValueError("کنترل منسوخ‌شده قابل افزودن به پرونده جدید نیست.")
+
+        risk_service = RiskCatalogService(self.db_path)
+        control_service = InternalControlService(self.db_path)
+        relationships = PlanningIntegrationService(self.db_path)
+        project_risks = {}
+        created_risks = 0
+        for code in risk_codes:
+            with connect(self.db_path) as conn:
+                native = conn.execute("SELECT id FROM risk_catalog WHERE code=? AND active=1", (code,)).fetchone()
+            if not native:
+                raise ValueError(f"تعریف ریسک در کاتالوگ بومی پیدا نشد: {code}")
+            result = risk_service.attach_to_project(project_id, native[0], attached_by=actor)
+            project_risks[code] = result["risk_id"]
+            created_risks += int(result["created"])
+
+        risk_links = {
+            link["risk_id"]: link["control_ids"]
+            for link in catalog.get("risk_control_links", [])
+        }
+        created_controls = 0
+        project_controls = {}
+        for code in control_codes:
+            item = control_items[code]
+            with connect(self.db_path) as conn:
+                existing = conn.execute(
+                    """SELECT native_record_id FROM audit_library_project_item_links
+                       WHERE project_id=? AND package_version_id=? AND collection_name='controls' AND item_code=?""",
+                    (project_id, package[1], code),
+                ).fetchone()
+                if existing:
+                    control_id = existing[0]
+                else:
+                    marker = f"[{code}]"
+                    fallback = conn.execute(
+                        "SELECT id FROM internal_controls WHERE project_id=? AND criteria LIKE ? ORDER BY id LIMIT 1",
+                        (project_id, f"%{marker}%"),
+                    ).fetchone()
+                    control_id = fallback[0] if fallback else None
+            if control_id is None:
+                raw_type = str(item.get("control_type", "")).upper()
+                control_type = ("کاشفانه" if "DETECT" in raw_type else
+                                "اصلاحی" if "CORRECT" in raw_type else "پیشگیرانه")
+                raw_method = str(item.get("method", "")).upper()
+                method = ("خودکار" if "AUTOMAT" in raw_method and "DEPENDENT" not in raw_method else
+                          "ترکیبی" if "IT" in raw_method or "MIX" in raw_method else "دستی")
+                criteria = " | ".join([
+                    marker,
+                    f"اجراکننده: {item.get('performer_role', '')}",
+                    f"بازبین: {item.get('reviewer_role', '')}",
+                    f"شواهد: {'؛ '.join(item.get('evidence_required', []))}",
+                    f"مدیریت استثنا: {item.get('exception_handling', '')}",
+                ])
+                initial_risk = next(
+                    (project_risks[risk_code] for risk_code in risk_codes
+                     if code in risk_links.get(risk_code, [])),
+                    None,
+                )
+                control_id = control_service.create_control(
+                    project_id, item.get("title_fa") or code,
+                    objective=item.get("objective", ""),
+                    risk_id=initial_risk,
+                    owner=item.get("owner_role", ""),
+                    frequency=item.get("frequency", ""),
+                    control_type=control_type, method=method, criteria=criteria,
+                )
+                created_controls += 1
+            with connect(self.db_path) as conn:
+                conn.execute(
+                    """INSERT OR IGNORE INTO audit_library_project_item_links
+                       (project_id,package_version_id,collection_name,item_code,native_record_id)
+                       VALUES(?,?,?,?,?)""",
+                    (project_id, package[1], "controls", code, control_id),
+                )
+            project_controls[code] = control_id
+            for risk_code in risk_codes:
+                if code in risk_links.get(risk_code, []) and risk_code in project_risks:
+                    relationships.link_control_to_risk(
+                        project_id, control_id, project_risks[risk_code],
+                        rationale=f"نگاشت کتابخانه‌ای {risk_code} ← {code}",
+                    )
+
+        return {
+            "project_id": project_id,
+            "package_version_id": package[1],
+            "risk_ids": project_risks,
+            "control_ids": project_controls,
+            "created_risks": created_risks,
+            "created_controls": created_controls,
+            "risk_control_links": len([
+                (risk_code, control_code)
+                for risk_code in risk_codes
+                for control_code in risk_links.get(risk_code, [])
+                if control_code in project_controls
+            ]),
+        }
+
     def create_engagement_snapshot(self, project_id: int, selected_ids=None, created_by="") -> dict[str, Any]:
         """Persist a frozen selection for an existing audit project."""
         ensure_schema(self.db_path)
