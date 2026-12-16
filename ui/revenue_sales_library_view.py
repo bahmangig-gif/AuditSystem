@@ -104,8 +104,7 @@ class RevenueSalesLibraryView(ttk.Frame):
             tree.insert("", "end", iid=item["id"], values=values)
 
     def _selected_ids(self):
-        return {name: list(tree.selection()) for name, tree in self.tables.items()
-                if tree.selection()}
+        return {name: list(tree.selection()) for name, tree in self.tables.items()}
 
     def _current_project_id(self):
         project_id = self.project_id_provider()
@@ -144,6 +143,8 @@ class RevenueSalesLibraryView(ttk.Frame):
         try:
             project_id = self._current_project_id()
             selected = self._selected_ids()
+            if not any(selected.values()):
+                raise ValueError("برای snapshot حداقل یک قلم از کتابخانه را انتخاب کنید.")
             result = self.service.create_engagement_snapshot(project_id, selected)
             self._status(
                 f'نسخه ثابت محتوای انتخابی ثبت شد. شناسه snapshot: {result["snapshot_id"]}'
