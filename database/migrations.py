@@ -1350,6 +1350,70 @@ def migrate_control_deficiency_center(conn):
     conn.execute("""CREATE TRIGGER IF NOT EXISTS trg_control_deficiency_history_no_delete
         BEFORE DELETE ON control_deficiency_history BEGIN SELECT RAISE(ABORT,'control deficiency history is append-only'); END""")
 
+def migrate_versioned_audit_library(conn):
+    """Persist reusable, versioned audit-library packages and immutable engagement snapshots."""
+    conn.execute("""CREATE TABLE IF NOT EXISTS audit_library_packages (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        package_code TEXT NOT NULL UNIQUE,
+        title_fa TEXT NOT NULL,
+        title_en TEXT NOT NULL DEFAULT '',
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )""")
+    conn.execute("""CREATE TABLE IF NOT EXISTS audit_library_package_versions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        package_id INTEGER NOT NULL REFERENCES audit_library_packages(id) ON DELETE RESTRICT,
+        version TEXT NOT NULL,
+        schema_version TEXT NOT NULL DEFAULT '1.0.0',
+        publication_status TEXT NOT NULL DEFAULT 'DRAFT_FOR_REVIEW',
+        content_hash TEXT NOT NULL,
+        content_json TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE(package_id, version)
+    )""")
+    conn.execute("""CREATE TABLE IF NOT EXISTS audit_library_items (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        package_version_id INTEGER NOT NULL REFERENCES audit_library_package_versions(id) ON DELETE RESTRICT,
+        collection_name TEXT NOT NULL,
+        item_code TEXT NOT NULL,
+        item_status TEXT NOT NULL DEFAULT 'ACTIVE',
+        native_record_id INTEGER,
+        content_json TEXT NOT NULL,
+        UNIQUE(package_version_id, collection_name, item_code)
+    )""")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_audit_library_items_code ON audit_library_items(collection_name,item_code)")
+    conn.execute("""CREATE TABLE IF NOT EXISTS audit_library_relationships (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        package_version_id INTEGER NOT NULL REFERENCES audit_library_package_versions(id) ON DELETE RESTRICT,
+        relation_type TEXT NOT NULL,
+        from_collection TEXT NOT NULL,
+        from_code TEXT NOT NULL,
+        to_collection TEXT NOT NULL,
+        to_code TEXT NOT NULL,
+        rationale TEXT NOT NULL DEFAULT '',
+        UNIQUE(package_version_id,relation_type,from_collection,from_code,to_collection,to_code)
+    )""")
+    conn.execute("""CREATE TABLE IF NOT EXISTS audit_library_engagement_snapshots (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE RESTRICT,
+        package_version_id INTEGER NOT NULL REFERENCES audit_library_package_versions(id) ON DELETE RESTRICT,
+        snapshot_hash TEXT NOT NULL,
+        snapshot_json TEXT NOT NULL,
+        created_by TEXT NOT NULL DEFAULT '',
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )""")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_audit_library_snapshots_project ON audit_library_engagement_snapshots(project_id,id)")
+    # Package versions, their item payloads, relationships and engagement snapshots
+    # are append-only. A new library release creates a new version.
+    for table in ("audit_library_package_versions", "audit_library_items",
+                  "audit_library_relationships", "audit_library_engagement_snapshots"):
+        conn.execute(f"""CREATE TRIGGER IF NOT EXISTS trg_{table}_no_update
+            BEFORE UPDATE ON {table}
+            BEGIN SELECT RAISE(ABORT, '{table} is immutable; create a new version'); END""")
+        conn.execute(f"""CREATE TRIGGER IF NOT EXISTS trg_{table}_no_delete
+            BEFORE DELETE ON {table}
+            BEGIN SELECT RAISE(ABORT, '{table} is immutable; history cannot be deleted'); END""")
+
+
 def ensure_schema(db_path=None):
     """Initialize and migrate the selected database; defaults to app database."""
     with connect(db_path or DATABASE_PATH) as conn:
@@ -1376,6 +1440,7 @@ def ensure_schema(db_path=None):
         migrate_checklist_template_catalog(conn)
         migrate_checklist_instances(conn)
         migrate_checklist_traceability(conn)
+        migrate_versioned_audit_library(conn)
         conn.execute("""CREATE TABLE IF NOT EXISTS audit_template_library (
             template_id TEXT PRIMARY KEY, content_json TEXT NOT NULL,
             updated_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
