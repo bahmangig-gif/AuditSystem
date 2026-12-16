@@ -48,6 +48,7 @@ from ui.keyboard_shortcuts import install_keyboard_shortcuts
 
 from services.application_services import ApplicationServices
 from ui.views.planning_center_view import PlanningCenterView
+from ui.revenue_sales_library_view import RevenueSalesLibraryView
 from core.visual_profiles import BUILTIN_VISUAL_PROFILES, THEME_PALETTES, merge_visual_profiles, user_visual_profiles
 from core.workspace_docking import WorkspaceDockingManager
 from core.pastel_theme import (
@@ -126,6 +127,19 @@ class AuditApp(
             project_id_provider=self.get_current_project_id,
             on_status=self._planning_status,
         )
+
+    def setup_revenue_sales_library_tab(self):
+        """Mount the versioned revenue library inside the existing workspace shell."""
+        self.revenue_sales_library_view = RevenueSalesLibraryView(
+            self.tab_revenue_sales_library,
+            db_path=self.db_path,
+            project_id_provider=self.get_current_project_id,
+            on_status=self._revenue_sales_library_status,
+        )
+        self.revenue_sales_library_view.pack(fill="both", expand=True)
+
+    def _revenue_sales_library_status(self, message):
+        messagebox.showinfo("کتابخانه فروش و درآمد", message, parent=self.root)
 
     def _planning_status(self, message):
         messagebox.showinfo("کاربرگ برنامه‌ریزی", message, parent=self.root)
@@ -424,6 +438,7 @@ class AuditApp(
         self.tab_checklists = ttk.Frame(self.workspace_host)
         self.tab_risk_center = ttk.Frame(self.workspace_host)
         self.tab_template_center = ttk.Frame(self.workspace_host)
+        self.tab_revenue_sales_library = ttk.Frame(self.workspace_host)
         self.tab_workbench = ttk.Frame(self.workspace_host)
 
         # Backward-compatible module identity: (self.tab_approval_center, "۱۵. مرکز تأییدها")
@@ -431,6 +446,7 @@ class AuditApp(
             (self.tab_dashboard, "داشبورد"),
             (self.tab_workbench, "میز کار پرونده"),
             (self.tab_template_center, "مرکز قالب‌ها"),
+            (self.tab_revenue_sales_library, "کتابخانه ریسک و کنترل فروش و درآمد"),
             (self.tab_report_center, "مرکز جامع گزارشات"),
             (self.tab_projects, "مدیریت پرونده‌ها"),
             (self.tab_archive, "بایگانی پرونده‌ها"),
@@ -608,6 +624,7 @@ class AuditApp(
         self.setup_coso_framework_tab()
         self.setup_checklist_center_tab()
         self.setup_template_center_tab()
+        self.setup_revenue_sales_library_tab()
         try:
             self.root.after_idle(self.maximize_main_window)
         except Exception:
