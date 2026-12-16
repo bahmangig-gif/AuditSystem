@@ -1402,6 +1402,19 @@ def migrate_versioned_audit_library(conn):
         created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     )""")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_audit_library_snapshots_project ON audit_library_engagement_snapshots(project_id,id)")
+
+    conn.execute("""CREATE TABLE IF NOT EXISTS audit_library_project_item_links (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE RESTRICT,
+        package_version_id INTEGER NOT NULL REFERENCES audit_library_package_versions(id) ON DELETE RESTRICT,
+        collection_name TEXT NOT NULL,
+        item_code TEXT NOT NULL,
+        native_record_id INTEGER NOT NULL,
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE(project_id,package_version_id,collection_name,item_code)
+    )""")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_audit_library_project_item_links ON audit_library_project_item_links(project_id,collection_name)")
+
     # Package versions, their item payloads, relationships and engagement snapshots
     # are append-only. A new library release creates a new version.
     for table in ("audit_library_package_versions", "audit_library_items",
