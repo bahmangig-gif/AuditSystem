@@ -10,7 +10,7 @@
 
 ## Integration design
 
-The application already contains Checklist Center, Template Center, Risk Center, Internal Controls and Planning Center. This package is intended as a common catalog source for those existing workspaces, not a parallel module. The loader is read-only and does not alter the database. A repository/migration must next persist versioned library records, approval workflow, relationships and immutable engagement snapshots using the existing migration chain. Imports must be idempotent and preserve legacy identifiers/history.
+The application already contains Checklist Center, Template Center, Risk Center, Internal Controls and Planning Center. This package is a common catalog source for those workspaces, not a parallel assessment module. The current feature branch adds versioned package, item, relationship and engagement-snapshot tables through `ensure_schema()`. Package payloads are content-hashed and immutable; a content change requires a new package version. Risk definitions are bridged idempotently into the existing reusable `risk_catalog`; checklist templates and their questions are imported into the existing versioned checklist-template catalog as drafts. Selected risks can be attached through `RiskCatalogService`, while selected controls are created in the existing project-scoped `internal_controls` center and linked through `PlanningIntegrationService` and its many-to-many bridge. Engagement snapshots are built from the installed database version, not the current source JSON, and are protected against update/delete. Legacy project risks and controls are not rewritten.
 
 ## Content governance
 
@@ -22,9 +22,9 @@ The application already contains Checklist Center, Template Center, Risk Center,
 
 ## Release sequence
 
-1. Methodology review and paragraph-level source validation.
-2. Versioned catalog tables and safe migration through `ensure_schema()`.
-3. Idempotent import into the existing Risk, Internal Control and Checklist services.
-4. Engagement selection with frozen snapshots; later library edits must never mutate an existing audit file.
-5. UI integration through existing centers.
-6. Migration, import-idempotency, snapshot-isolation and regression tests.
+1. **Completed in feature branch:** versioned catalog persistence and safe migration through `ensure_schema()`.
+2. **Completed in feature branch:** idempotent import/bridge to the existing reusable Risk and Checklist catalogs.
+3. **Completed in feature branch:** project-level attachment of selected risks and controls, including many-to-many links.
+4. **Completed in feature branch:** immutable engagement snapshots pinned to the installed package version.
+5. **Completed:** five focused persistence/integration tests pass in GitHub Actions (Python 3.11).
+6. **Outstanding:** full UI workflow through the existing desktop screens, full-suite/UI regression testing, approval/publishing workflow for this package, and methodology review of reconstructed checklist wording and paragraph-level references.
