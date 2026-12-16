@@ -40,6 +40,24 @@ def validate_catalog(catalog: dict[str, Any]) -> None:
             raise ValueError("Risk/control mapping references an unknown identifier")
 
 
+class RevenueSalesLibraryService:
+    """Application-facing facade for the shared revenue audit catalog."""
+
+    def load(self) -> dict[str, Any]:
+        return load_catalog()
+
+    def get_checklists(self) -> list[dict[str, Any]]:
+        return load_catalog()["checklists"]
+
+    def get_risks(self, include_retired: bool = False) -> list[dict[str, Any]]:
+        items = load_catalog()["risks"]
+        return items if include_retired else [item for item in items if item.get("status") == "ACTIVE"]
+
+    def get_controls(self, include_retired: bool = False) -> list[dict[str, Any]]:
+        items = load_catalog()["controls"]
+        return items if include_retired else [item for item in items if item.get("status") == "ACTIVE"]
+
+
 def build_engagement_snapshot(catalog: dict[str, Any], selected_ids: dict[str, list[str]]) -> dict[str, Any]:
     """Create a detached content snapshot; persistence/hash remain repository duties."""
     validate_catalog(catalog)
