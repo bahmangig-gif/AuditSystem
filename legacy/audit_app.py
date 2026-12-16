@@ -32,6 +32,7 @@ from ui.views.engagement_assessment_view import EngagementAssessmentViewMixin
 from ui.views.approval_center_view import ApprovalCenterViewMixin
 from ui.views.unified_audit_execution_view import UnifiedAuditExecutionViewMixin
 from ui.views.internal_control_view import InternalControlViewMixin
+from ui.views.control_deficiency_view import ControlDeficiencyViewMixin
 from ui.views.risk_center_view import RiskCenterViewMixin
 from ui.views.coso_framework_view import CosoFrameworkViewMixin
 from ui.views.checklist_center_view import ChecklistCenterViewMixin
@@ -80,6 +81,7 @@ class AuditApp(
     ApprovalCenterViewMixin,
     UnifiedAuditExecutionViewMixin,
     InternalControlViewMixin,
+    ControlDeficiencyViewMixin,
     RiskCenterViewMixin,
     CosoFrameworkViewMixin,
     ChecklistCenterViewMixin,
@@ -417,6 +419,7 @@ class AuditApp(
         self.tab_approval_center = ttk.Frame(self.workspace_host)
         self.tab_unified_execution = ttk.Frame(self.workspace_host)
         self.tab_internal_controls = ttk.Frame(self.workspace_host)
+        self.tab_control_deficiencies = ttk.Frame(self.workspace_host)
         self.tab_coso_framework = ttk.Frame(self.workspace_host)
         self.tab_checklists = ttk.Frame(self.workspace_host)
         self.tab_risk_center = ttk.Frame(self.workspace_host)
@@ -439,6 +442,7 @@ class AuditApp(
             (self.tab_tb, "تراز آزمایشی"),
             (self.tab_unified_execution, "اجرای یکپارچه حسابرسی"),
             (self.tab_internal_controls, "کنترل‌های داخلی"),
+            (self.tab_control_deficiencies, "مرکز نارسایی‌های کنترل"),
             (self.tab_risk_center, "مرکز ریسک"),
             (self.tab_coso_framework, "چارچوب و چک‌لیست COSO"),
             (self.tab_checklists, "چک‌لیست‌های حسابرسی"),
@@ -599,6 +603,7 @@ class AuditApp(
         self.setup_approval_center_tab()
         self.setup_unified_audit_execution_tab()
         self.setup_internal_control_tab()
+        self.setup_control_deficiency_tab()
         self.setup_risk_center_tab()
         self.setup_coso_framework_tab()
         self.setup_checklist_center_tab()
@@ -1310,6 +1315,8 @@ class AuditApp(
             self.refresh_unified_execution()
         if hasattr(self, "internal_control_tree"):
             self.refresh_internal_controls()
+        if hasattr(self, "deficiency_tree"):
+            self.refresh_control_deficiencies()
         if hasattr(self, "risk_center_canvas"):
             self.refresh_risk_center()
         if hasattr(self, "integrated_risk_tree"):

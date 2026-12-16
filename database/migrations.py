@@ -1168,6 +1168,188 @@ def migrate_engagement_closure(conn):
     conn.execute("CREATE TRIGGER IF NOT EXISTS engagement_closure_history_no_update BEFORE UPDATE ON engagement_closure_history BEGIN SELECT RAISE(ABORT,'engagement closure history is append-only'); END")
     conn.execute("CREATE TRIGGER IF NOT EXISTS engagement_closure_history_no_delete BEFORE DELETE ON engagement_closure_history BEGIN SELECT RAISE(ABORT,'engagement closure history is append-only'); END")
 
+
+def migrate_closed_project_write_guards(conn):
+    """Block all direct writes to records belonging to a finally closed project.
+
+    Project scope is resolved through project_id columns and foreign-key paths,
+    so child tables without their own project_id are protected as well.
+    """
+    protected_exceptions = {"engagement_closures", "engagement_closure_history"}
+    tables = [r[0] for r in conn.execute(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"
+    ).fetchall()]
+    table_set = set(tables)
+    columns = {
+        table: {r[1] for r in conn.execute(f'PRAGMA table_info("{table}")').fetchall()}
+        for table in tables
+    }
+    foreign_keys = {
+        table: conn.execute(f'PRAGMA foreign_key_list("{table}")').fetchall()
+        for table in tables
+    }
+    alias_counter = [0]
+
+    def quote(identifier):
+        return '"' + str(identifier).replace('"', '""') + '"'
+
+    def closed_scope_expression(table, row_alias, visited=None):
+        visited = set(visited or ())
+        if table in visited:
+            return None
+        visited.add(table)
+        if "project_id" in columns.get(table, set()):
+            return (
+                "EXISTS (SELECT 1 FROM engagement_closures ec "
+                f"WHERE ec.project_id={row_alias}.project_id AND ec.status='بسته')"
+            )
+        alternatives = []
+        for fk in foreign_keys.get(table, []):
+            parent = fk[2]
+            child_column = fk[3]
+            parent_column = fk[4] or "id"
+            if parent not in table_set or not child_column:
+                continue
+            alias_counter[0] += 1
+            alias = f"scope_parent_{alias_counter[0]}"
+            nested = closed_scope_expression(parent, alias, visited)
+            if nested:
+                alternatives.append(
+                    f"EXISTS (SELECT 1 FROM {quote(parent)} {alias} "
+                    f"WHERE {alias}.{quote(parent_column)}={row_alias}.{quote(child_column)} "
+                    f"AND ({nested}))"
+                )
+        return " OR ".join(alternatives) if alternatives else None
+
+    # The project row itself is protected while an active closure exists.
+    conn.execute("DROP TRIGGER IF EXISTS trg_closed_project_no_update")
+    conn.execute("DROP TRIGGER IF EXISTS trg_closed_project_no_delete")
+    conn.execute("""CREATE TRIGGER trg_closed_project_no_update
+        BEFORE UPDATE ON projects
+        WHEN EXISTS (SELECT 1 FROM engagement_closures ec
+                     WHERE ec.project_id=OLD.id AND ec.status='بسته')
+        BEGIN SELECT RAISE(ABORT, 'AUDITPRO_PROJECT_CLOSED: پرونده بسته‌شده قابل تغییر نیست؛ ابتدا آن را رسماً بازگشایی کنید.'); END""")
+    conn.execute("""CREATE TRIGGER trg_closed_project_no_delete
+        BEFORE DELETE ON projects
+        WHEN EXISTS (SELECT 1 FROM engagement_closures ec
+                     WHERE ec.project_id=OLD.id AND ec.status='بسته')
+        BEGIN SELECT RAISE(ABORT, 'AUDITPRO_PROJECT_CLOSED: پرونده بسته‌شده قابل حذف نیست.'); END""")
+
+    # Closure records are immutable except for one authorized reopen transition.
+    conn.execute("DROP TRIGGER IF EXISTS trg_engagement_closures_no_delete")
+    conn.execute("DROP TRIGGER IF EXISTS trg_engagement_closures_controlled_reopen")
+    conn.execute("""CREATE TRIGGER trg_engagement_closures_no_delete
+        BEFORE DELETE ON engagement_closures
+        BEGIN SELECT RAISE(ABORT, 'AUDITPRO_CLOSURE_IMMUTABLE: سابقه بستن پرونده قابل حذف نیست.'); END""")
+    conn.execute("""CREATE TRIGGER trg_engagement_closures_controlled_reopen
+        BEFORE UPDATE ON engagement_closures
+        WHEN NOT (
+            OLD.status='بسته' AND NEW.status='بازگشایی‌شده'
+            AND NEW.project_id IS OLD.project_id
+            AND NEW.report_path IS OLD.report_path
+            AND NEW.closure_comment IS OLD.closure_comment
+            AND NEW.closed_by_member_id IS OLD.closed_by_member_id
+            AND NEW.previous_project_status IS OLD.previous_project_status
+            AND NEW.closed_at IS OLD.closed_at
+            AND NEW.reopened_by_member_id IS NOT NULL
+            AND NEW.reopened_at IS NOT NULL
+            AND TRIM(COALESCE(NEW.reopen_reason,''))<>''
+            AND EXISTS (
+                SELECT 1 FROM team_members tm
+                WHERE tm.id=NEW.reopened_by_member_id
+                  AND tm.project_id=NEW.project_id AND tm.is_active=1
+                  AND tm.role IN ('مدیر حسابرسی','مسئول کنترل کیفیت')
+            )
+        )
+        BEGIN SELECT RAISE(ABORT, 'AUDITPRO_CLOSURE_IMMUTABLE: فقط بازگشایی رسمی با عضو مجاز امکان‌پذیر است.'); END""")
+
+    # Rebuild guards so newly introduced project tables are covered on upgrade.
+    for table in tables:
+        if table in protected_exceptions or table == "projects":
+            continue
+        for operation in ("INSERT", "UPDATE", "DELETE"):
+            trigger_name = f"trg_closed_scope_{table}_{operation.lower()}"
+            conn.execute(f"DROP TRIGGER IF EXISTS {quote(trigger_name)}")
+            if operation == "INSERT":
+                predicate = closed_scope_expression(table, "NEW")
+            elif operation == "DELETE":
+                predicate = closed_scope_expression(table, "OLD")
+            else:
+                old_predicate = closed_scope_expression(table, "OLD")
+                new_predicate = closed_scope_expression(table, "NEW")
+                parts = [part for part in (old_predicate, new_predicate) if part]
+                predicate = " OR ".join(f"({part})" for part in parts) if parts else None
+            if not predicate:
+                continue
+            conn.execute(
+                f"CREATE TRIGGER {quote(trigger_name)} BEFORE {operation} ON {quote(table)} "
+                f"WHEN ({predicate}) BEGIN "
+                "SELECT RAISE(ABORT, 'AUDITPRO_PROJECT_CLOSED: تغییر اطلاعات پرونده بسته‌شده مجاز نیست؛ ابتدا پرونده را رسماً بازگشایی کنید.'); "
+                "END"
+            )
+
+
+def migrate_control_deficiency_center(conn):
+    """Create a distinct, project-scoped control-deficiency register (Phase 154)."""
+    conn.execute("""CREATE TABLE IF NOT EXISTS control_deficiencies (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE RESTRICT,
+        public_id TEXT,
+        title TEXT NOT NULL,
+        condition_text TEXT NOT NULL,
+        criteria_text TEXT NOT NULL DEFAULT '',
+        cause_text TEXT NOT NULL DEFAULT '',
+        effect_text TEXT NOT NULL DEFAULT '',
+        severity TEXT NOT NULL DEFAULT 'متوسط' CHECK(severity IN ('کم','متوسط','زیاد','بحرانی')),
+        status TEXT NOT NULL DEFAULT 'باز' CHECK(status IN ('باز','در حال بررسی','در انتظار اقدام','رفع‌شده','پذیرفته‌شده')),
+        response_approach TEXT NOT NULL DEFAULT '',
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )""")
+    conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_control_deficiencies_public_id ON control_deficiencies(public_id) WHERE public_id IS NOT NULL")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_control_deficiencies_project_status ON control_deficiencies(project_id,status,id)")
+    link_specs = (
+        ("deficiency_controls", "control_id", "internal_controls"),
+        ("deficiency_risks", "risk_id", "risks"),
+        ("deficiency_tests", "test_id", "audit_tests"),
+        ("deficiency_documents", "document_id", "engagement_documents"),
+        ("deficiency_findings", "finding_id", "findings"),
+    )
+    for table, target_col, target_table in link_specs:
+        conn.execute(f"""CREATE TABLE IF NOT EXISTS {table} (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE RESTRICT,
+            deficiency_id INTEGER NOT NULL REFERENCES control_deficiencies(id) ON DELETE RESTRICT,
+            {target_col} INTEGER NOT NULL REFERENCES {target_table}(id) ON DELETE RESTRICT,
+            relationship_type TEXT NOT NULL DEFAULT '',
+            rationale TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE(project_id, deficiency_id, {target_col})
+        )""")
+        conn.execute(f"CREATE INDEX IF NOT EXISTS idx_{table}_deficiency ON {table}(project_id,deficiency_id,id)")
+        conn.execute(f"""CREATE TRIGGER IF NOT EXISTS trg_{table}_{target_col}_scope_insert
+            BEFORE INSERT ON {table}
+            WHEN NOT EXISTS (SELECT 1 FROM {target_table} t WHERE t.id=NEW.{target_col} AND t.project_id=NEW.project_id)
+              OR NOT EXISTS (SELECT 1 FROM control_deficiencies d WHERE d.id=NEW.deficiency_id AND d.project_id=NEW.project_id)
+            BEGIN SELECT RAISE(ABORT,'cross-project deficiency relationship is not allowed'); END""")
+        conn.execute(f"""CREATE TRIGGER IF NOT EXISTS trg_{table}_{target_col}_scope_update
+            BEFORE UPDATE OF project_id,deficiency_id,{target_col} ON {table}
+            WHEN NOT EXISTS (SELECT 1 FROM {target_table} t WHERE t.id=NEW.{target_col} AND t.project_id=NEW.project_id)
+              OR NOT EXISTS (SELECT 1 FROM control_deficiencies d WHERE d.id=NEW.deficiency_id AND d.project_id=NEW.project_id)
+            BEGIN SELECT RAISE(ABORT,'cross-project deficiency relationship is not allowed'); END""")
+    conn.execute("""CREATE TABLE IF NOT EXISTS control_deficiency_history (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE RESTRICT,
+        deficiency_id INTEGER NOT NULL REFERENCES control_deficiencies(id) ON DELETE RESTRICT,
+        event_type TEXT NOT NULL, detail TEXT NOT NULL DEFAULT '',
+        actor_member_id INTEGER, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )""")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_control_deficiency_history ON control_deficiency_history(project_id,deficiency_id,id)")
+    conn.execute("""CREATE TRIGGER IF NOT EXISTS trg_control_deficiency_history_no_update
+        BEFORE UPDATE ON control_deficiency_history BEGIN SELECT RAISE(ABORT,'control deficiency history is append-only'); END""")
+    conn.execute("""CREATE TRIGGER IF NOT EXISTS trg_control_deficiency_history_no_delete
+        BEFORE DELETE ON control_deficiency_history BEGIN SELECT RAISE(ABORT,'control deficiency history is append-only'); END""")
+
 def ensure_schema(db_path=None):
     """Initialize and migrate the selected database; defaults to app database."""
     with connect(db_path or DATABASE_PATH) as conn:
@@ -1184,6 +1366,7 @@ def ensure_schema(db_path=None):
         migrate_misstatement_evaluation(conn)
         migrate_approval_workflow(conn)
         migrate_internal_control_engine(conn)
+        migrate_control_deficiency_center(conn)
         migrate_engagement_closure(conn)
         migrate_integrated_risk_engine(conn)
         migrate_independent_risk_catalog(conn)
@@ -1207,3 +1390,4 @@ def ensure_schema(db_path=None):
             action TEXT NOT NULL DEFAULT '', actor_member_id INTEGER,
             created_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_audit_template_history ON audit_template_history(template_id, id)")
+        migrate_closed_project_write_guards(conn)
