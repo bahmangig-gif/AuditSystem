@@ -1,0 +1,18 @@
+name: Revenue audit library tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [feature/revenue-sales-receivables-library]
+
+jobs:
+  revenue-library:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run revenue library persistence tests
+        run: python -m unittest discover -s tests -p "test_revenue_sales_library_service.py" -v
