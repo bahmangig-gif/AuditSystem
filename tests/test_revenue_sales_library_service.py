@@ -67,9 +67,9 @@ class RevenueSalesLibraryServiceTests(unittest.TestCase):
 
     def test_snapshot_requires_existing_project_and_installed_package(self):
         with self.assertRaisesRegex(ValueError, "ابتدا"):
-            self.service.create_engagement_snapshot(999999)
+            self.service.create_engagement_snapshot(self.project_id)
+        self.service.install_catalog()
         with self.assertRaisesRegex(ValueError, "پرونده"):
-            self.service.install_catalog()
             self.service.create_engagement_snapshot(999999)
 
     def test_existing_package_version_cannot_be_replaced_with_different_content(self):
