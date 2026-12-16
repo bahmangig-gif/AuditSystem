@@ -1,0 +1,3583 @@
+{
+  "schema_version": "1.0.0",
+  "package_id": "PKG-FIN-SALES-001",
+  "title_fa": "حسابرسی مالی – فروش، درآمد، دریافت‌ها و مطالبات",
+  "title_en": "Financial Audit – Revenue, Sales and Receivables",
+  "language_pair": [
+    "fa",
+    "en"
+  ],
+  "jurisdictions": [
+    "IR",
+    "INTL"
+  ],
+  "reporting_frameworks": [
+    "IFRS",
+    "LOCAL_IR"
+  ],
+  "package_type": "FINANCIAL_STATEMENT_AUDIT",
+  "publication_status": "DRAFT_FOR_REVIEW",
+  "version": "1.0.0",
+  "created_on": "2026-12-16",
+  "governance": {
+    "review_required": true,
+    "approval_required": true,
+    "paragraph_reference_validation_required": true,
+    "append_only_versioning": true,
+    "retired_ids_reusable": false
+  },
+  "scope": {
+    "industries": "Cross-industry core with sector overlays",
+    "entity_sizes": [
+      "SMALL",
+      "MEDIUM",
+      "LARGE"
+    ],
+    "audit_standards": [
+      "ISA",
+      "ISQM"
+    ],
+    "note": "Applicability depends on industry, entity complexity, jurisdiction and reporting framework; system suggestions never replace auditor judgement."
+  },
+  "processes": [
+    {
+      "id": "SAL-P01",
+      "title_fa": "ایجاد و تأیید مشتری",
+      "title_en": "Customer Onboarding"
+    },
+    {
+      "id": "SAL-P02",
+      "title_fa": "اعتبارسنجی و تعیین سقف اعتبار",
+      "title_en": "Credit Approval"
+    },
+    {
+      "id": "SAL-P03",
+      "title_fa": "دریافت و تأیید سفارش",
+      "title_en": "Order Management"
+    },
+    {
+      "id": "SAL-P04",
+      "title_fa": "تحویل کالا یا ارائه خدمت",
+      "title_en": "Delivery and Service Fulfilment"
+    },
+    {
+      "id": "SAL-P05",
+      "title_fa": "صدور صورتحساب",
+      "title_en": "Billing"
+    },
+    {
+      "id": "SAL-P06",
+      "title_fa": "شناسایی و ثبت درآمد",
+      "title_en": "Revenue Recognition"
+    },
+    {
+      "id": "SAL-P07",
+      "title_fa": "ثبت و مدیریت مطالبات",
+      "title_en": "Accounts Receivable"
+    },
+    {
+      "id": "SAL-P08",
+      "title_fa": "دریافت وجه و تخصیص آن",
+      "title_en": "Cash Receipts and Allocation"
+    },
+    {
+      "id": "SAL-P09",
+      "title_fa": "برگشت فروش، تخفیف و تعدیلات",
+      "title_en": "Returns, Discounts and Adjustments"
+    }
+  ],
+  "risks": [
+    {
+      "id": "SAL-R001",
+      "title_fa": "درآمد ناشی از معامله صوری، ساختگی یا فاقد محتوای اقتصادی",
+      "status": "ACTIVE",
+      "description": "درآمد ناشی از معامله صوری، ساختگی یا فاقد محتوای اقتصادی",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R002",
+      "title_fa": "شناسایی درآمد پیش از انتقال کنترل یا ایفای تعهد عملکردی",
+      "status": "ACTIVE",
+      "description": "شناسایی درآمد پیش از انتقال کنترل یا ایفای تعهد عملکردی",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R003",
+      "title_fa": "ثبت‌نشدن یا ثبت ناقص فروش و درآمد تحقق‌یافته",
+      "status": "ACTIVE",
+      "description": "ثبت‌نشدن یا ثبت ناقص فروش و درآمد تحقق‌یافته",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R004",
+      "title_fa": "اندازه‌گیری یا ثبت درآمد با مبلغ، مقدار، نرخ یا طبقه‌بندی نادرست",
+      "status": "ACTIVE",
+      "description": "اندازه‌گیری یا ثبت درآمد با مبلغ، مقدار، نرخ یا طبقه‌بندی نادرست",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R005",
+      "title_fa": "شناسایی یا تفکیک نادرست تعهدات عملکردی",
+      "status": "ACTIVE",
+      "description": "شناسایی یا تفکیک نادرست تعهدات عملکردی",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R006",
+      "title_fa": "برآورد نادرست تخفیفات، پاداش‌ها، جرایم، برگشت‌ها و سایر اجزای متغیر قیمت معامله",
+      "status": "ACTIVE",
+      "description": "برآورد نادرست تخفیفات، پاداش‌ها، جرایم، برگشت‌ها و سایر اجزای متغیر قیمت معامله",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R007",
+      "title_fa": "حسابداری نادرست اصلاحات و تغییرات قرارداد مشتری",
+      "status": "ACTIVE",
+      "description": "حسابداری نادرست اصلاحات و تغییرات قرارداد مشتری",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R008",
+      "title_fa": "تشخیص نادرست نقش واحد تجاری به‌عنوان اصیل یا نماینده",
+      "status": "ACTIVE",
+      "description": "تشخیص نادرست نقش واحد تجاری به‌عنوان اصیل یا نماینده",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R009",
+      "title_fa": "شناسایی نادرست درآمد در فروش امانی یا معاملات دارای حق برگشت",
+      "status": "ACTIVE",
+      "description": "شناسایی نادرست درآمد در فروش امانی یا معاملات دارای حق برگشت",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R010",
+      "title_fa": "دستکاری درآمد از طریق ثبت‌های غیرعادی پایان دوره، توافق جانبی یا دور زدن کنترل‌ها",
+      "status": "ACTIVE",
+      "description": "دستکاری درآمد از طریق ثبت‌های غیرعادی پایان دوره، توافق جانبی یا دور زدن کنترل‌ها",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R011",
+      "title_fa": "ثبت ناقص، نادرست یا در دوره نامناسب برگشت از فروش و تخفیفات",
+      "status": "ACTIVE",
+      "description": "ثبت ناقص، نادرست یا در دوره نامناسب برگشت از فروش و تخفیفات",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R012",
+      "title_fa": "ایجاد مشتری ساختگی یا تغییر غیرمجاز اطلاعات اصلی مشتریان",
+      "status": "ACTIVE",
+      "description": "ایجاد مشتری ساختگی یا تغییر غیرمجاز اطلاعات اصلی مشتریان",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R013",
+      "title_fa": "اعطای اعتبار بدون ارزیابی مناسب، بیش از سقف یا با افزایش غیرمجاز سقف",
+      "status": "ACTIVE",
+      "description": "اعطای اعتبار بدون ارزیابی مناسب، بیش از سقف یا با افزایش غیرمجاز سقف",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R014",
+      "title_fa": "ثبت ناقص، تکراری یا نادرست حساب‌های دریافتنی تجاری",
+      "status": "ACTIVE",
+      "description": "ثبت ناقص، تکراری یا نادرست حساب‌های دریافتنی تجاری",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R015",
+      "title_fa": "عدم شناسایی یا اندازه‌گیری نادرست زیان اعتباری مورد انتظار مطالبات",
+      "status": "ACTIVE",
+      "description": "عدم شناسایی یا اندازه‌گیری نادرست زیان اعتباری مورد انتظار مطالبات",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R016",
+      "title_fa": "ثبت یا تخصیص نادرست وجوه دریافتی",
+      "status": "ACTIVE",
+      "description": "ثبت یا تخصیص نادرست وجوه دریافتی",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R017",
+      "title_fa": "اختلاس، انحراف یا استفاده غیرمجاز از وجوه دریافتی",
+      "status": "ACTIVE",
+      "description": "اختلاس، انحراف یا استفاده غیرمجاز از وجوه دریافتی",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R018",
+      "title_fa": "عدم تطبیق مانده تفصیلی مشتریان با دفتر کل یا عدم پیگیری مغایرت‌ها",
+      "status": "ACTIVE",
+      "description": "عدم تطبیق مانده تفصیلی مشتریان با دفتر کل یا عدم پیگیری مغایرت‌ها",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R019",
+      "title_fa": "طبقه‌بندی و ارائه نادرست مطالبات، دارایی قرارداد و بدهی قرارداد",
+      "status": "ACTIVE",
+      "description": "طبقه‌بندی و ارائه نادرست مطالبات، دارایی قرارداد و بدهی قرارداد",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R020",
+      "title_fa": "افشای ناقص یا نادرست درآمد، تعهدات و مانده‌های قرارداد، قضاوت‌ها و تمرکز مشتریان",
+      "status": "ACTIVE",
+      "description": "افشای ناقص یا نادرست درآمد، تعهدات و مانده‌های قرارداد، قضاوت‌ها و تمرکز مشتریان",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R021",
+      "title_fa": "سرمایه‌ای‌سازی یا کاهش ارزش نادرست مخارج تحصیل و ایفای قرارداد",
+      "status": "ACTIVE",
+      "description": "سرمایه‌ای‌سازی یا کاهش ارزش نادرست مخارج تحصیل و ایفای قرارداد",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R022",
+      "title_fa": "محاسبه نادرست جزء تأمین مالی بااهمیت و نرخ تنزیل",
+      "status": "ACTIVE",
+      "description": "محاسبه نادرست جزء تأمین مالی بااهمیت و نرخ تنزیل",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R023",
+      "title_fa": "اندازه‌گیری نادرست مابه‌ازای غیرنقدی دریافتی در قرارداد مشتری",
+      "status": "ACTIVE",
+      "description": "اندازه‌گیری نادرست مابه‌ازای غیرنقدی دریافتی در قرارداد مشتری",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R024",
+      "title_fa": "اندازه‌گیری یا کاهش ارزش نادرست دارایی‌های قرارداد",
+      "status": "ACTIVE",
+      "description": "اندازه‌گیری یا کاهش ارزش نادرست دارایی‌های قرارداد",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R025",
+      "title_fa": "حسابداری نادرست ضمانت‌ها و تعهدات مرتبط با کالا یا خدمت",
+      "status": "ACTIVE",
+      "description": "حسابداری نادرست ضمانت‌ها و تعهدات مرتبط با کالا یا خدمت",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R026",
+      "title_fa": "حسابداری نادرست قراردادهای بازخرید و توافق‌های خرید/فروش مجدد",
+      "status": "ACTIVE",
+      "description": "حسابداری نادرست قراردادهای بازخرید و توافق‌های خرید/فروش مجدد",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R027",
+      "title_fa": "شناسه منسوخ؛ موضوع در ریسک افشا SAL-R020 پوشش داده می‌شود",
+      "status": "RETIRED",
+      "description": "شناسه منسوخ؛ موضوع در ریسک افشا SAL-R020 پوشش داده می‌شود",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R028",
+      "title_fa": "تسعیر نادرست فروش و مطالبات ارزی و ثبت تفاوت تسعیر",
+      "status": "ACTIVE",
+      "description": "تسعیر نادرست فروش و مطالبات ارزی و ثبت تفاوت تسعیر",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R029",
+      "title_fa": "اندازه‌گیری، ثبت یا طبقه‌بندی نادرست مالیات‌ها و عوارض فروش",
+      "status": "ACTIVE",
+      "description": "اندازه‌گیری، ثبت یا طبقه‌بندی نادرست مالیات‌ها و عوارض فروش",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R030",
+      "title_fa": "دستکاری درآمد از طریق مشوق‌های توزیع، فروش به کانال و توافق‌های جانبی",
+      "status": "ACTIVE",
+      "description": "دستکاری درآمد از طریق مشوق‌های توزیع، فروش به کانال و توافق‌های جانبی",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R031",
+      "title_fa": "ثبت نادرست مبالغ پرداختنی به مشتری و کسرنکردن آن از قیمت معامله در موارد مقتضی",
+      "status": "ACTIVE",
+      "description": "ثبت نادرست مبالغ پرداختنی به مشتری و کسرنکردن آن از قیمت معامله در موارد مقتضی",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R032",
+      "title_fa": "ثبت نادرست ضمانت خدمت به‌عنوان تعهد عملکردی یا برعکس",
+      "status": "ACTIVE",
+      "description": "ثبت نادرست ضمانت خدمت به‌عنوان تعهد عملکردی یا برعکس",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    },
+    {
+      "id": "SAL-R033",
+      "title_fa": "شناسایی نادرست درآمد در قراردادهای دارای شروط بازخرید یا اختیار خرید و فروش مجدد",
+      "status": "ACTIVE",
+      "description": "شناسایی نادرست درآمد در قراردادهای دارای شروط بازخرید یا اختیار خرید و فروش مجدد",
+      "process_ids": [
+        "SAL-P01",
+        "SAL-P02",
+        "SAL-P03",
+        "SAL-P04",
+        "SAL-P05",
+        "SAL-P06",
+        "SAL-P07",
+        "SAL-P08",
+        "SAL-P09"
+      ],
+      "assertions": [
+        "occurrence",
+        "completeness",
+        "accuracy",
+        "cutoff",
+        "classification",
+        "presentation"
+      ],
+      "standard_refs": [
+        "IFRS 15",
+        "IFRS 9",
+        "ISA 315 (Revised 2019)"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "SAL-C001",
+      "title_fa": "ایجاد مشتری پس از تکمیل اطلاعات و تأیید مجاز",
+      "status": "ACTIVE",
+      "objective": "ایجاد مشتری پس از تکمیل اطلاعات و تأیید مجاز",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C002",
+      "title_fa": "تغییر اطلاعات اصلی مشتری با مجوز و تأیید مستقل",
+      "status": "ACTIVE",
+      "objective": "تغییر اطلاعات اصلی مشتری با مجوز و تأیید مستقل",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C003",
+      "title_fa": "تعیین، تصویب و پایش سقف اعتبار مشتری",
+      "status": "ACTIVE",
+      "objective": "تعیین، تصویب و پایش سقف اعتبار مشتری",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C004",
+      "title_fa": "تطبیق سفارش تأییدشده با اسناد تحویل یا تأیید ارائه خدمت",
+      "status": "ACTIVE",
+      "objective": "تطبیق سفارش تأییدشده با اسناد تحویل یا تأیید ارائه خدمت",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C005",
+      "title_fa": "کنترل توالی صورتحساب‌ها و جلوگیری از ثبت تکراری یا حذف‌شده",
+      "status": "ACTIVE",
+      "objective": "کنترل توالی صورتحساب‌ها و جلوگیری از ثبت تکراری یا حذف‌شده",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C006",
+      "title_fa": "بررسی قرارداد و تأیید تعهدات عملکردی و مبنای شناسایی درآمد",
+      "status": "ACTIVE",
+      "objective": "بررسی قرارداد و تأیید تعهدات عملکردی و مبنای شناسایی درآمد",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C007",
+      "title_fa": "بازبینی مستقل قیمت معامله، تخفیفات و تخصیص قیمت به تعهدات",
+      "status": "ACTIVE",
+      "objective": "بازبینی مستقل قیمت معامله، تخفیفات و تخصیص قیمت به تعهدات",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C008",
+      "title_fa": "کنترل برش زمانی فروش و تطبیق تاریخ تحویل/ایفا با ثبت حسابداری",
+      "status": "ACTIVE",
+      "objective": "کنترل برش زمانی فروش و تطبیق تاریخ تحویل/ایفا با ثبت حسابداری",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C009",
+      "title_fa": "بازبینی و تأیید مستقل ثبت‌های دستی و تعدیلات فروش",
+      "status": "ACTIVE",
+      "objective": "بازبینی و تأیید مستقل ثبت‌های دستی و تعدیلات فروش",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C010",
+      "title_fa": "تأیید مستند برگشت، تخفیف و تعدیلات فروش",
+      "status": "ACTIVE",
+      "objective": "تأیید مستند برگشت، تخفیف و تعدیلات فروش",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C011",
+      "title_fa": "تهیه و بازبینی گزارش سنی مطالبات و پیگیری اقلام سررسیدگذشته",
+      "status": "ACTIVE",
+      "objective": "تهیه و بازبینی گزارش سنی مطالبات و پیگیری اقلام سررسیدگذشته",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C012",
+      "title_fa": "محاسبه و بازبینی مستقل زیان اعتباری مورد انتظار",
+      "status": "ACTIVE",
+      "objective": "محاسبه و بازبینی مستقل زیان اعتباری مورد انتظار",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C013",
+      "title_fa": "تفکیک وظایف ایجاد مشتری، سفارش، صورتحساب، دریافت و ثبت حسابداری",
+      "status": "ACTIVE",
+      "objective": "تفکیک وظایف ایجاد مشتری، سفارش، صورتحساب، دریافت و ثبت حسابداری",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C014",
+      "title_fa": "تطبیق مستقل دریافت‌های بانکی با ثبت‌های دریافت و دفتر مشتریان",
+      "status": "ACTIVE",
+      "objective": "تطبیق مستقل دریافت‌های بانکی با ثبت‌های دریافت و دفتر مشتریان",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C015",
+      "title_fa": "شناسایی، بررسی و تعیین تکلیف وجوه تخصیص‌نیافته",
+      "status": "ACTIVE",
+      "objective": "شناسایی، بررسی و تعیین تکلیف وجوه تخصیص‌نیافته",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C016",
+      "title_fa": "تطبیق دوره‌ای تفصیلی مشتریان با دفتر کل و پیگیری مغایرت",
+      "status": "ACTIVE",
+      "objective": "تطبیق دوره‌ای تفصیلی مشتریان با دفتر کل و پیگیری مغایرت",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C017",
+      "title_fa": "کنترل دسترسی و تغییرات سامانه‌های فروش و حسابداری",
+      "status": "ACTIVE",
+      "objective": "کنترل دسترسی و تغییرات سامانه‌های فروش و حسابداری",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C018",
+      "title_fa": "تحلیل روند درآمد و شناسایی معاملات/ثبت‌های غیرعادی",
+      "status": "ACTIVE",
+      "objective": "تحلیل روند درآمد و شناسایی معاملات/ثبت‌های غیرعادی",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C019",
+      "title_fa": "بازبینی چک‌لیست ارائه و افشای درآمد و مانده‌های قرارداد",
+      "status": "ACTIVE",
+      "objective": "بازبینی چک‌لیست ارائه و افشای درآمد و مانده‌های قرارداد",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C020",
+      "title_fa": "شناسایی و بازبینی معاملات با اشخاص وابسته",
+      "status": "ACTIVE",
+      "objective": "شناسایی و بازبینی معاملات با اشخاص وابسته",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C021",
+      "title_fa": "کنترل تشخیص و سرمایه‌ای‌سازی مخارج تحصیل و ایفای قرارداد",
+      "status": "ACTIVE",
+      "objective": "کنترل تشخیص و سرمایه‌ای‌سازی مخارج تحصیل و ایفای قرارداد",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C022",
+      "title_fa": "محاسبه و بازبینی جزء تأمین مالی بااهمیت و معافیت‌های مربوط",
+      "status": "ACTIVE",
+      "objective": "محاسبه و بازبینی جزء تأمین مالی بااهمیت و معافیت‌های مربوط",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C023",
+      "title_fa": "کنترل اندازه‌گیری مابه‌ازای غیرنقدی بر مبنای ارزش منصفانه",
+      "status": "RETIRED",
+      "objective": "کنترل اندازه‌گیری مابه‌ازای غیرنقدی بر مبنای ارزش منصفانه",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C024",
+      "title_fa": "کنترل کاهش ارزش دارایی قرارداد و تفکیک آن از مخارج قرارداد",
+      "status": "ACTIVE",
+      "objective": "کنترل کاهش ارزش دارایی قرارداد و تفکیک آن از مخارج قرارداد",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C025",
+      "title_fa": "کنترل تفکیک ضمانت تضمینی از ضمانت خدمت",
+      "status": "ACTIVE",
+      "objective": "کنترل تفکیک ضمانت تضمینی از ضمانت خدمت",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C026",
+      "title_fa": "بازبینی شروط بازخرید، اختیار خرید/فروش مجدد و توافق‌های جانبی",
+      "status": "ACTIVE",
+      "objective": "بازبینی شروط بازخرید، اختیار خرید/فروش مجدد و توافق‌های جانبی",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C027",
+      "title_fa": "شناسه منسوخ؛ موضوع در کنترل افشا SAL-C019 ادغام شده است",
+      "status": "RETIRED",
+      "objective": "شناسه منسوخ؛ موضوع در کنترل افشا SAL-C019 ادغام شده است",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C028",
+      "title_fa": "کنترل ثبت اولیه و تسعیر مانده‌های ارزی طبق چارچوب مربوط",
+      "status": "ACTIVE",
+      "objective": "کنترل ثبت اولیه و تسعیر مانده‌های ارزی طبق چارچوب مربوط",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C029",
+      "title_fa": "کنترل محاسبه و ثبت مالیات و عوارض فروش بر اساس مقررات قابل اعمال",
+      "status": "ACTIVE",
+      "objective": "کنترل محاسبه و ثبت مالیات و عوارض فروش بر اساس مقررات قابل اعمال",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C030",
+      "title_fa": "کنترل مشوق‌های توزیع، تخفیف کانالی و فروش غیرمتعارف به توزیع‌کننده",
+      "status": "ACTIVE",
+      "objective": "کنترل مشوق‌های توزیع، تخفیف کانالی و فروش غیرمتعارف به توزیع‌کننده",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C031",
+      "title_fa": "کنترل شناسایی و طبقه‌بندی مبالغ پرداختنی به مشتری",
+      "status": "ACTIVE",
+      "objective": "کنترل شناسایی و طبقه‌بندی مبالغ پرداختنی به مشتری",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    },
+    {
+      "id": "SAL-C032",
+      "title_fa": "کنترل ارزیابی ضمانت خدمت و تشخیص تعهد عملکردی مستقل",
+      "status": "ACTIVE",
+      "objective": "کنترل ارزیابی ضمانت خدمت و تشخیص تعهد عملکردی مستقل",
+      "owner_role": "مالک فرایند حسب ساختار واحد تجاری",
+      "performer_role": "مسئول اجرای کنترل",
+      "reviewer_role": "بازبین مستقل",
+      "frequency": "مستمر/در هر مورد/ماهانه حسب ماهیت کنترل",
+      "control_type": "MANUAL_OR_IT_DEPENDENT",
+      "evidence_required": [
+        "سند مبنا یا گزارش سیستمی",
+        "مدرک تأیید با تاریخ و هویت انجام‌دهنده",
+        "شواهد پیگیری استثنا"
+      ],
+      "exception_handling": "ثبت استثنا، ارزیابی اثر، ارجاع به مالک و بازبین مستقل و مستندسازی رفع یا پذیرش ریسک",
+      "version": "1.0"
+    }
+  ],
+  "risk_control_links": [
+    {
+      "risk_id": "SAL-R001",
+      "control_ids": [
+        "SAL-C001",
+        "SAL-C004",
+        "SAL-C009",
+        "SAL-C017",
+        "SAL-C018"
+      ]
+    },
+    {
+      "risk_id": "SAL-R002",
+      "control_ids": [
+        "SAL-C004",
+        "SAL-C006",
+        "SAL-C008",
+        "SAL-C018"
+      ]
+    },
+    {
+      "risk_id": "SAL-R003",
+      "control_ids": [
+        "SAL-C004",
+        "SAL-C005",
+        "SAL-C008",
+        "SAL-C016"
+      ]
+    },
+    {
+      "risk_id": "SAL-R004",
+      "control_ids": [
+        "SAL-C007",
+        "SAL-C009",
+        "SAL-C010",
+        "SAL-C018"
+      ]
+    },
+    {
+      "risk_id": "SAL-R005",
+      "control_ids": [
+        "SAL-C006",
+        "SAL-C007",
+        "SAL-C019"
+      ]
+    },
+    {
+      "risk_id": "SAL-R006",
+      "control_ids": [
+        "SAL-C006",
+        "SAL-C007",
+        "SAL-C010",
+        "SAL-C012"
+      ]
+    },
+    {
+      "risk_id": "SAL-R007",
+      "control_ids": [
+        "SAL-C006",
+        "SAL-C007",
+        "SAL-C009"
+      ]
+    },
+    {
+      "risk_id": "SAL-R008",
+      "control_ids": [
+        "SAL-C006",
+        "SAL-C007",
+        "SAL-C019"
+      ]
+    },
+    {
+      "risk_id": "SAL-R009",
+      "control_ids": [
+        "SAL-C004",
+        "SAL-C006",
+        "SAL-C008",
+        "SAL-C010"
+      ]
+    },
+    {
+      "risk_id": "SAL-R010",
+      "control_ids": [
+        "SAL-C008",
+        "SAL-C009",
+        "SAL-C010",
+        "SAL-C018",
+        "SAL-C020"
+      ]
+    },
+    {
+      "risk_id": "SAL-R011",
+      "control_ids": [
+        "SAL-C008",
+        "SAL-C010",
+        "SAL-C018"
+      ]
+    },
+    {
+      "risk_id": "SAL-R012",
+      "control_ids": [
+        "SAL-C001",
+        "SAL-C002",
+        "SAL-C013",
+        "SAL-C017"
+      ]
+    },
+    {
+      "risk_id": "SAL-R013",
+      "control_ids": [
+        "SAL-C002",
+        "SAL-C003",
+        "SAL-C011",
+        "SAL-C012"
+      ]
+    },
+    {
+      "risk_id": "SAL-R014",
+      "control_ids": [
+        "SAL-C005",
+        "SAL-C009",
+        "SAL-C016",
+        "SAL-C017"
+      ]
+    },
+    {
+      "risk_id": "SAL-R015",
+      "control_ids": [
+        "SAL-C003",
+        "SAL-C011",
+        "SAL-C012",
+        "SAL-C016"
+      ]
+    },
+    {
+      "risk_id": "SAL-R016",
+      "control_ids": [
+        "SAL-C013",
+        "SAL-C014",
+        "SAL-C015",
+        "SAL-C016",
+        "SAL-C017"
+      ]
+    },
+    {
+      "risk_id": "SAL-R017",
+      "control_ids": [
+        "SAL-C013",
+        "SAL-C014",
+        "SAL-C015",
+        "SAL-C017"
+      ]
+    },
+    {
+      "risk_id": "SAL-R018",
+      "control_ids": [
+        "SAL-C014",
+        "SAL-C016",
+        "SAL-C017"
+      ]
+    },
+    {
+      "risk_id": "SAL-R019",
+      "control_ids": [
+        "SAL-C006",
+        "SAL-C016",
+        "SAL-C019"
+      ]
+    },
+    {
+      "risk_id": "SAL-R020",
+      "control_ids": [
+        "SAL-C006",
+        "SAL-C011",
+        "SAL-C019",
+        "SAL-C020"
+      ]
+    }
+  ],
+  "procedures": [
+    {
+      "id": "SAL-TP001",
+      "title_fa": "تطبیق ثبت فروش با سفارش، قرارداد، سند تحویل/مدرک ایفای خدمت و ثبت دفتر کل",
+      "evidence_required": true
+    },
+    {
+      "id": "SAL-TP002",
+      "title_fa": "ردیابی اسناد تحویل و تأیید خدمت به صورتحساب و دفتر فروش برای آزمون کامل بودن",
+      "evidence_required": true
+    },
+    {
+      "id": "SAL-TP003",
+      "title_fa": "اجرای آزمون برش زمانی قبل و بعد از تاریخ گزارشگری با بررسی اسناد مبنا",
+      "evidence_required": true
+    },
+    {
+      "id": "SAL-TP004",
+      "title_fa": "بررسی قراردادها، تعهدات عملکردی، قیمت معامله، تخصیص و محاسبات درآمد",
+      "evidence_required": true
+    },
+    {
+      "id": "SAL-TP005",
+      "title_fa": "بررسی برگشت‌ها، یادداشت‌های اعتباری و تعدیلات پس از پایان دوره",
+      "evidence_required": true
+    },
+    {
+      "id": "SAL-TP006",
+      "title_fa": "ارسال و ارزیابی تأییدیه مثبت/منفی مشتریان و رسیدگی به مغایرت‌ها",
+      "evidence_required": true
+    },
+    {
+      "id": "SAL-TP007",
+      "title_fa": "ردیابی دریافت‌های بعد از تاریخ گزارشگری به مطالبات و ارزیابی قابلیت وصول",
+      "evidence_required": true
+    },
+    {
+      "id": "SAL-TP008",
+      "title_fa": "ارزیابی روش‌شناسی، داده‌ها، فرض‌ها، اطلاعات آینده‌نگر و محاسبات مدل ECL",
+      "evidence_required": true
+    },
+    {
+      "id": "SAL-TP009",
+      "title_fa": "تطبیق صورتحساب بانکی با دفتر دریافت، حساب مشتری و اقلام در راه",
+      "evidence_required": true
+    },
+    {
+      "id": "SAL-TP010",
+      "title_fa": "تحلیل روند درآمد، حاشیه سود، برگشت‌ها، مشتری/محصول/کانال و ثبت‌های غیرعادی",
+      "evidence_required": true
+    },
+    {
+      "id": "SAL-TP011",
+      "title_fa": "تطبیق تفصیلی مشتریان با دفتر کل و رسیدگی به اقلام مغایر",
+      "evidence_required": true
+    },
+    {
+      "id": "SAL-TP012",
+      "title_fa": "بررسی ارائه و افشای درآمد، تعهدات عملکردی، مانده‌های قرارداد و قضاوت‌ها",
+      "evidence_required": true
+    },
+    {
+      "id": "SAL-TP013",
+      "title_fa": "آزمون مخارج افزایشی تحصیل قرارداد و مخارج ایفای قرارداد، معیارهای سرمایه‌ای‌سازی و استهلاک",
+      "evidence_required": true
+    },
+    {
+      "id": "SAL-TP014",
+      "title_fa": "محاسبه مجدد جزء تأمین مالی بااهمیت، نرخ تنزیل، فاصله پرداخت و معافیت کوتاه‌مدت",
+      "evidence_required": true
+    },
+    {
+      "id": "SAL-TP015",
+      "title_fa": "بررسی مابه‌ازای غیرنقدی و مبنای تعیین ارزش منصفانه آن",
+      "evidence_required": true
+    },
+    {
+      "id": "SAL-TP016",
+      "title_fa": "آزمون وجود، اندازه‌گیری و کاهش ارزش دارایی قرارداد طبق IFRS 9 و تفکیک از دارایی مخارج قرارداد",
+      "evidence_required": true
+    },
+    {
+      "id": "SAL-TP017",
+      "title_fa": "بررسی ضمانت‌ها، شروط بازخرید، اختیار خرید/فروش مجدد و توافق‌های جانبی",
+      "evidence_required": true
+    },
+    {
+      "id": "SAL-TP018",
+      "title_fa": "آزمون تسعیر معاملات ارزی و مانده‌های پولی دریافتنی در تاریخ‌های مربوط",
+      "evidence_required": true
+    },
+    {
+      "id": "SAL-TP019",
+      "title_fa": "بررسی مبالغ پرداختنی به مشتری و ارزیابی اینکه پرداخت در برابر کالای/خدمت متمایز است یا کاهنده قیمت معامله",
+      "evidence_required": true
+    },
+    {
+      "id": "SAL-TP020",
+      "title_fa": "آزمون محاسبه، ثبت و افشای مالیات‌ها و عوارض فروش طبق مقررات حوزه مربوط",
+      "evidence_required": true
+    }
+  ],
+  "checklists": [
+    {
+      "id": "SAL-CL01",
+      "title_fa": "شناخت چرخه فروش",
+      "version": "1.0",
+      "question_count": 22,
+      "content_status": "RECONSTRUCTED_FROM_APPROVED_SCOPE",
+      "sections": [
+        "شناخت فعالیت و مدل کسب‌وکار",
+        "فرایندهای عملیاتی",
+        "سیستم‌ها و اطلاعات",
+        "گزارشگری و برآوردها"
+      ],
+      "questions": [
+        {
+          "id": "SAL-CL01-Q001",
+          "section": "شناخت فعالیت و مدل کسب‌وکار",
+          "text_fa": "فعالیت اصلی، محصولات، خدمات، بازارها و منابع درآمدی واحد تجاری چیست؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q002",
+          "section": "شناخت فعالیت و مدل کسب‌وکار",
+          "text_fa": "مدل‌های درآمدی به تفکیک فروش کالا، خدمت، پیمان بلندمدت، اشتراک، کارمزد، مجوز یا سایر مدل‌ها کدام‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q003",
+          "section": "شناخت فعالیت و مدل کسب‌وکار",
+          "text_fa": "مشتریان اصلی، گروه‌های مشتری، تمرکز درآمد و وابستگی به مشتریان عمده چگونه است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q004",
+          "section": "شناخت فعالیت و مدل کسب‌وکار",
+          "text_fa": "نقش واحد تجاری در هر جریان فروش، اصیل، نماینده، توزیع‌کننده، کارگزار یا پلتفرم است؟ مبنای تشخیص چیست؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q005",
+          "section": "شناخت فعالیت و مدل کسب‌وکار",
+          "text_fa": "شرایط تجاری شامل قیمت‌گذاری، تخفیف، مهلت پرداخت، ضمانت، حق برگشت و مشوق‌ها چیست؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q006",
+          "section": "شناخت فعالیت و مدل کسب‌وکار",
+          "text_fa": "آیا فروش به اشخاص وابسته یا طرف‌های دارای روابط خاص انجام می‌شود؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q007",
+          "section": "فرایندهای عملیاتی",
+          "text_fa": "فرایند ایجاد و تأیید مشتری و تغییر اطلاعات اصلی مشتری چگونه انجام می‌شود؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q008",
+          "section": "فرایندهای عملیاتی",
+          "text_fa": "فرایند ارزیابی اعتبار، تصویب سقف اعتبار و پایش تجاوز از سقف چیست؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q009",
+          "section": "فرایندهای عملیاتی",
+          "text_fa": "سفارش مشتری چگونه دریافت، اعتبارسنجی، تصویب و به قرارداد الزام‌آور تبدیل می‌شود؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q010",
+          "section": "فرایندهای عملیاتی",
+          "text_fa": "تحویل کالا یا ارائه خدمت چگونه اثبات و زمان انتقال کنترل تعیین می‌شود؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q011",
+          "section": "فرایندهای عملیاتی",
+          "text_fa": "فرایند صدور صورتحساب و تطبیق آن با تحویل چگونه است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q012",
+          "section": "سیستم‌ها و اطلاعات",
+          "text_fa": "فرایند شناسایی درآمد در طول زمان یا در یک مقطع زمانی و مسئول تصمیم‌گیری چیست؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q013",
+          "section": "سیستم‌ها و اطلاعات",
+          "text_fa": "سامانه‌های فروش، CRM، انبار، حمل، صورتحساب، دریافت و دفتر کل چه هستند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q014",
+          "section": "سیستم‌ها و اطلاعات",
+          "text_fa": "کدام داده‌ها و گزارش‌ها برای ثبت و گزارش درآمد و مطالبات استفاده می‌شوند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q015",
+          "section": "سیستم‌ها و اطلاعات",
+          "text_fa": "چه اشخاصی امکان ایجاد یا تغییر مشتری، قیمت، تخفیف و ثبت دستی درآمد را دارند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q016",
+          "section": "سیستم‌ها و اطلاعات",
+          "text_fa": "رابطه سامانه‌های عملیاتی و حسابداری چگونه کنترل و مغایرت‌ها چگونه پیگیری می‌شوند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q017",
+          "section": "سیستم‌ها و اطلاعات",
+          "text_fa": "آیا پردازش برون‌سپاری‌شده، پلتفرم ثالث یا فایل‌های دستی در چرخه دخیل است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q018",
+          "section": "گزارشگری و برآوردها",
+          "text_fa": "چه برآوردهایی درباره قیمت متغیر، برگشت، تخفیف، ضمانت و تعدیلات وجود دارد؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q019",
+          "section": "گزارشگری و برآوردها",
+          "text_fa": "روش تعیین و بازبینی زیان اعتباری مورد انتظار و داده‌های مورد استفاده چیست؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q020",
+          "section": "گزارشگری و برآوردها",
+          "text_fa": "آیا دارایی قرارداد، بدهی قرارداد، مخارج قرارداد یا جزء تأمین مالی بااهمیت وجود دارد؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q021",
+          "section": "گزارشگری و برآوردها",
+          "text_fa": "چه معاملات ارزی، مالیات‌ها، توافق‌های جانبی یا شروط بازخریدی وجود دارند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        },
+        {
+          "id": "SAL-CL01-Q022",
+          "section": "گزارشگری و برآوردها",
+          "text_fa": "چه شاخص‌های کلیدی درآمد، حاشیه سود، برگشت، مطالبات و وصول برای نظارت مدیریت استفاده می‌شود؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": "برحسب مدل درآمدی: نماینده/توزیع‌کننده/پلتفرم، قرارداد بلندمدت، اشتراک، توافق جانبی، جریان داده، فروش ارزی یا وابسته"
+        }
+      ]
+    },
+    {
+      "id": "SAL-CL02",
+      "title_fa": "شناخت و ارزیابی کنترل‌های داخلی",
+      "version": "1.0",
+      "question_count": 30,
+      "content_status": "RECONSTRUCTED_FROM_APPROVED_STRUCTURE",
+      "sections": [
+        "ساختار و مسئولیت‌ها",
+        "مشتری و اعتبار",
+        "سفارش، تحویل و صورتحساب",
+        "شناسایی درآمد",
+        "برگشت، مطالبات و دریافت",
+        "فناوری اطلاعات و گزارشگری"
+      ],
+      "questions": [
+        {
+          "id": "SAL-CL02-Q001",
+          "section": "ساختار و مسئولیت‌ها",
+          "text_fa": "آیا مسئولیت فروش، اعتبار، تحویل، صورتحساب، دریافت و ثبت حسابداری تفکیک شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q002",
+          "section": "ساختار و مسئولیت‌ها",
+          "text_fa": "آیا حدود اختیار تصویب مشتری، قیمت، تخفیف، اعتبار و برگشت فروش مستند است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q003",
+          "section": "ساختار و مسئولیت‌ها",
+          "text_fa": "آیا تعارض منافع و دسترسی کارکنان دارای نقش‌های متعارض مدیریت می‌شود؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q004",
+          "section": "ساختار و مسئولیت‌ها",
+          "text_fa": "آیا شاخص‌های فروش انگیزه ثبت زودهنگام یا غیرواقعی درآمد ایجاد می‌کنند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q005",
+          "section": "ساختار و مسئولیت‌ها",
+          "text_fa": "آیا نظارت مدیریت بر معاملات غیرعادی، پایان دوره و اشخاص وابسته مستند است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q006",
+          "section": "مشتری و اعتبار",
+          "text_fa": "آیا ایجاد مشتری مستلزم مدارک هویتی/حقوقی و تأیید مستقل است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q007",
+          "section": "مشتری و اعتبار",
+          "text_fa": "آیا تغییر حساب بانکی، نشانی، شناسه و شرایط مشتری ثبت و بازبینی می‌شود؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q008",
+          "section": "مشتری و اعتبار",
+          "text_fa": "آیا مشتریان تکراری، غیرفعال یا مشکوک شناسایی می‌شوند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q009",
+          "section": "مشتری و اعتبار",
+          "text_fa": "آیا ارزیابی اعتبار پیش از اعطای اعتبار انجام می‌شود؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q010",
+          "section": "مشتری و اعتبار",
+          "text_fa": "آیا سقف اعتبار در سامانه اعمال و تجاوز از آن مسدود یا تصویب می‌شود؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q011",
+          "section": "سفارش، تحویل و صورتحساب",
+          "text_fa": "آیا سفارش‌ها دارای شماره یکتا و تأیید مجاز هستند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q012",
+          "section": "سفارش، تحویل و صورتحساب",
+          "text_fa": "آیا سفارش‌های لغوشده یا اصلاح‌شده قابل ردیابی و بازبینی‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q013",
+          "section": "سفارش، تحویل و صورتحساب",
+          "text_fa": "آیا خروج کالا یا ارائه خدمت با مدرک مستقل اثبات می‌شود؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q014",
+          "section": "سفارش، تحویل و صورتحساب",
+          "text_fa": "آیا صورتحساب فقط بر اساس تحویل یا شرایط قراردادی مجاز صادر می‌شود؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q015",
+          "section": "سفارش، تحویل و صورتحساب",
+          "text_fa": "آیا توالی صورتحساب‌ها کنترل و شماره‌های مفقود یا ابطال‌شده پیگیری می‌شوند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q016",
+          "section": "شناسایی درآمد",
+          "text_fa": "آیا قراردادها از نظر وجود قرارداد و حقوق و تعهدات بررسی می‌شوند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q017",
+          "section": "شناسایی درآمد",
+          "text_fa": "آیا تعهدات عملکردی متمایز شناسایی و قیمت معامله تخصیص می‌یابد؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q018",
+          "section": "شناسایی درآمد",
+          "text_fa": "آیا معیار شناسایی درآمد در طول زمان یا مقطع زمانی مستند است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q019",
+          "section": "شناسایی درآمد",
+          "text_fa": "آیا برآورد قیمت متغیر و محدودیت برگشت درآمد بازبینی می‌شود؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q020",
+          "section": "شناسایی درآمد",
+          "text_fa": "آیا اصیل/نماینده، فروش امانی، حق برگشت و توافق‌های جانبی بررسی می‌شوند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q021",
+          "section": "برگشت، مطالبات و دریافت",
+          "text_fa": "آیا برگشت‌ها و تخفیف‌ها مستند و توسط فرد مجاز تأیید می‌شوند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q022",
+          "section": "برگشت، مطالبات و دریافت",
+          "text_fa": "آیا گزارش سنی مطالبات به‌موقع تهیه و اقلام قدیمی پیگیری می‌شوند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q023",
+          "section": "برگشت، مطالبات و دریافت",
+          "text_fa": "آیا مدل ECL بر اساس داده معتبر و فرض‌های مستند محاسبه و بازبینی می‌شود؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q024",
+          "section": "برگشت، مطالبات و دریافت",
+          "text_fa": "آیا دریافت وجه با صورت‌حساب بانکی و حساب مشتری تطبیق داده می‌شود؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q025",
+          "section": "برگشت، مطالبات و دریافت",
+          "text_fa": "آیا وجوه تخصیص‌نیافته بررسی و تعیین تکلیف می‌شوند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q026",
+          "section": "فناوری اطلاعات و گزارشگری",
+          "text_fa": "آیا دسترسی‌های ایجاد/تغییر مشتری، قیمت، سفارش و ثبت درآمد محدود و بازبینی می‌شوند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q027",
+          "section": "فناوری اطلاعات و گزارشگری",
+          "text_fa": "آیا تغییرات برنامه، پارامترها و رابط‌های سامانه کنترل می‌شوند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q028",
+          "section": "فناوری اطلاعات و گزارشگری",
+          "text_fa": "آیا گزارش‌های کلیدی از نظر کامل بودن و صحت اعتبارسنجی می‌شوند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q029",
+          "section": "فناوری اطلاعات و گزارشگری",
+          "text_fa": "آیا ثبت‌های دستی درآمد و تعدیلات پایان دوره بازبینی مستقل می‌شوند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL02-Q030",
+          "section": "فناوری اطلاعات و گزارشگری",
+          "text_fa": "آیا تطبیق تفصیلی مشتریان با دفتر کل و بازبینی افشا مستند است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        }
+      ]
+    },
+    {
+      "id": "SAL-CL03",
+      "title_fa": "ارزیابی ریسک درآمد و مطالبات",
+      "version": "1.0",
+      "question_count": 24,
+      "content_status": "RECONSTRUCTED_FROM_APPROVED_STRUCTURE",
+      "sections": [
+        "ریسک‌های ذاتی",
+        "تقلب و سوگیری مدیریت",
+        "ادعاهای حسابرسی",
+        "سطح ریسک و پاسخ حسابرس"
+      ],
+      "questions": [
+        {
+          "id": "SAL-CL03-Q001",
+          "section": "ریسک‌های ذاتی",
+          "text_fa": "کدام جریان‌های درآمدی از نظر ماهیت، قرارداد یا زمان شناسایی پیچیده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q002",
+          "section": "ریسک‌های ذاتی",
+          "text_fa": "کدام درآمدها شامل قیمت متغیر، تخفیف، پاداش، جریمه یا حق برگشت هستند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q003",
+          "section": "ریسک‌های ذاتی",
+          "text_fa": "آیا قراردادهای بلندمدت، چندعنصری، اصلاح‌شده یا دارای شروط غیرمتعارف وجود دارند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q004",
+          "section": "ریسک‌های ذاتی",
+          "text_fa": "آیا فروش به نماینده، توزیع‌کننده، پلتفرم یا فروش امانی ریسک خاص دارد؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q005",
+          "section": "ریسک‌های ذاتی",
+          "text_fa": "آیا نوسان بازار، ارز یا شرایط اقتصادی بر درآمد و وصول اثر بااهمیت دارد؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q006",
+          "section": "ریسک‌های ذاتی",
+          "text_fa": "کدام مانده‌ها شامل برآورد یا عدم‌قطعیت قابل توجه هستند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q007",
+          "section": "تقلب و سوگیری مدیریت",
+          "text_fa": "چه انگیزه‌ها یا فشارهایی برای بیش‌نمایی درآمد یا پنهان‌کردن برگشت وجود دارد؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q008",
+          "section": "تقلب و سوگیری مدیریت",
+          "text_fa": "آیا ثبت فروش نزدیک پایان دوره یا پس از آن الگوی غیرعادی دارد؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q009",
+          "section": "تقلب و سوگیری مدیریت",
+          "text_fa": "آیا توافق جانبی، حق فسخ، بازخرید یا تمدید مهلت خارج از قرارداد اصلی وجود دارد؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q010",
+          "section": "تقلب و سوگیری مدیریت",
+          "text_fa": "آیا مشتریان جدید/غیرفعال یا فروش‌های بزرگ و غیرمتعارف در پایان دوره وجود دارند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q011",
+          "section": "تقلب و سوگیری مدیریت",
+          "text_fa": "آیا مدیریت توانایی دور زدن کنترل‌ها یا ثبت مستقیم در دفتر کل را دارد؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q012",
+          "section": "تقلب و سوگیری مدیریت",
+          "text_fa": "چه پاسخ‌هایی برای ریسک تقلب درآمد طراحی شده و چه شواهدی آن را پشتیبانی می‌کند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q013",
+          "section": "ادعاهای حسابرسی",
+          "text_fa": "برای درآمد، کدام جریان/حساب و ادعای وقوع، کامل بودن، صحت یا برش زمانی بااهمیت است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q014",
+          "section": "ادعاهای حسابرسی",
+          "text_fa": "برای مطالبات، ریسک وجود، حقوق، کامل بودن و ارزش‌گذاری چگونه ارزیابی می‌شود؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q015",
+          "section": "ادعاهای حسابرسی",
+          "text_fa": "برای دارایی و بدهی قرارداد، ادعاهای وجود، اندازه‌گیری و طبقه‌بندی چیست؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q016",
+          "section": "ادعاهای حسابرسی",
+          "text_fa": "آیا افشاهای تمرکز مشتری، تعهدات عملکردی و قضاوت‌ها ریسک تحریف دارند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q017",
+          "section": "ادعاهای حسابرسی",
+          "text_fa": "آیا ریسک در سطح صورت‌های مالی و سطح ادعا جداگانه مستند شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q018",
+          "section": "ادعاهای حسابرسی",
+          "text_fa": "آیا ریسک تقلب، ریسک قابل توجه و ریسک برآوردها مشخص شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q019",
+          "section": "سطح ریسک و پاسخ حسابرس",
+          "text_fa": "عوامل ریسک ذاتی و ارزیابی احتمال و بزرگی تحریف چگونه مستند شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q020",
+          "section": "سطح ریسک و پاسخ حسابرس",
+          "text_fa": "آیا ریسک کنترل مستقل از ریسک ذاتی ارزیابی و مبنای اتکا مشخص شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q021",
+          "section": "سطح ریسک و پاسخ حسابرس",
+          "text_fa": "آیا ریسک تحریف بااهمیت در سطح ادعا و حساب/افشا نتیجه‌گیری شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q022",
+          "section": "سطح ریسک و پاسخ حسابرس",
+          "text_fa": "آیا پاسخ کلی و روش‌های رسیدگی متناسب با ریسک و زمان‌بندی طراحی شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q023",
+          "section": "سطح ریسک و پاسخ حسابرس",
+          "text_fa": "آیا نیاز به آزمون کنترل، آزمون جزئیات یا روش تحلیلی ماهوی توجیه شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL03-Q024",
+          "section": "سطح ریسک و پاسخ حسابرس",
+          "text_fa": "آیا ارزیابی ریسک با شواهد جدید و تغییر شرایط به‌روزرسانی می‌شود؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        }
+      ]
+    },
+    {
+      "id": "SAL-CL04",
+      "title_fa": "آزمون کنترل‌ها",
+      "version": "1.0",
+      "question_count": 30,
+      "content_status": "RECONSTRUCTED_FROM_APPROVED_STRUCTURE",
+      "sections": [
+        "طراحی آزمون کنترل",
+        "انتخاب نمونه و اجرای آزمون",
+        "آزمون کنترل‌های اختصاصی",
+        "انحراف‌ها و نتیجه‌گیری"
+      ],
+      "questions": [
+        {
+          "id": "SAL-CL04-Q001",
+          "section": "طراحی آزمون کنترل",
+          "text_fa": "هدف کنترل، ریسک مربوط و ادعای حسابرسی به‌روشنی مشخص شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q002",
+          "section": "طراحی آزمون کنترل",
+          "text_fa": "آیا کنترل برای پیشگیری یا کشف به‌موقع تحریف طراحی مناسبی دارد؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q003",
+          "section": "طراحی آزمون کنترل",
+          "text_fa": "آیا تناوب اجرا، آستانه بررسی و معیار تشخیص انحراف تعریف شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q004",
+          "section": "طراحی آزمون کنترل",
+          "text_fa": "آیا اجراکننده صلاحیت و اختیار لازم دارد و بازبین مستقل است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q005",
+          "section": "طراحی آزمون کنترل",
+          "text_fa": "آیا شواهد اجرای کنترل قابل اتکا و قابل ردیابی هستند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q006",
+          "section": "طراحی آزمون کنترل",
+          "text_fa": "آیا وابستگی کنترل به گزارش سیستمی یا کنترل عمومی فناوری اطلاعات ارزیابی شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q007",
+          "section": "طراحی آزمون کنترل",
+          "text_fa": "آیا کنترل جبرانی وجود دارد و اثربخشی آن جداگانه آزمون می‌شود؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q008",
+          "section": "طراحی آزمون کنترل",
+          "text_fa": "آیا اتکا به کنترل برای تعیین ماهیت، زمان‌بندی و میزان آزمون ماهوی توجیه شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q009",
+          "section": "انتخاب نمونه و اجرای آزمون",
+          "text_fa": "جامعه آزمون و منبع استخراج آن به‌روشنی تعریف شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q010",
+          "section": "انتخاب نمونه و اجرای آزمون",
+          "text_fa": "آیا کامل بودن و صحت جامعه با دفتر کل یا منبع مستقل تطبیق داده شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q011",
+          "section": "انتخاب نمونه و اجرای آزمون",
+          "text_fa": "واحد نمونه‌گیری و ویژگی مورد آزمون مشخص شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q012",
+          "section": "انتخاب نمونه و اجرای آزمون",
+          "text_fa": "روش نمونه‌گیری و حجم نمونه با ریسک، تناوب و اتکای مورد انتظار متناسب است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q013",
+          "section": "انتخاب نمونه و اجرای آزمون",
+          "text_fa": "آیا پوشش زمانی نمونه کل دوره و تغییرات مهم را دربر می‌گیرد؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q014",
+          "section": "انتخاب نمونه و اجرای آزمون",
+          "text_fa": "آیا انتخاب نمونه قابل بازتولید و مستند است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q015",
+          "section": "انتخاب نمونه و اجرای آزمون",
+          "text_fa": "آیا برای هر قلم نمونه مدرک اجرا و نتیجه آزمون ثبت شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q016",
+          "section": "آزمون کنترل‌های اختصاصی",
+          "text_fa": "آیا عدم دسترسی به مدرک یا جایگزینی نمونه طبق روش مستند مدیریت شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q017",
+          "section": "آزمون کنترل‌های اختصاصی",
+          "text_fa": "آیا کنترل ایجاد و تغییر مشتری از نظر مجوز و تأیید مستقل آزمون شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q018",
+          "section": "آزمون کنترل‌های اختصاصی",
+          "text_fa": "آیا کنترل سقف اعتبار و موارد تجاوز از سقف آزمون شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q019",
+          "section": "آزمون کنترل‌های اختصاصی",
+          "text_fa": "آیا تطبیق سفارش، تحویل و صورتحساب برای نمونه‌ها انجام شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q020",
+          "section": "آزمون کنترل‌های اختصاصی",
+          "text_fa": "آیا کنترل شناسایی درآمد و بازبینی قراردادهای پیچیده آزمون شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q021",
+          "section": "آزمون کنترل‌های اختصاصی",
+          "text_fa": "آیا کنترل برش زمانی و ثبت‌های دستی پایان دوره آزمون شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q022",
+          "section": "آزمون کنترل‌های اختصاصی",
+          "text_fa": "آیا کنترل برگشت‌ها، تخفیف‌ها و یادداشت‌های اعتباری آزمون شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q023",
+          "section": "آزمون کنترل‌های اختصاصی",
+          "text_fa": "آیا کنترل گزارش سنی مطالبات و ECL آزمون شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q024",
+          "section": "انحراف‌ها و نتیجه‌گیری",
+          "text_fa": "آیا کنترل تطبیق دریافت بانکی و تفصیلی مشتریان آزمون شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q025",
+          "section": "انحراف‌ها و نتیجه‌گیری",
+          "text_fa": "آیا هر انحراف با شرح، اثر احتمالی، تاریخ و علت ثبت شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q026",
+          "section": "انحراف‌ها و نتیجه‌گیری",
+          "text_fa": "آیا انحراف‌ها از نظر ماهیت، تکرار، عمدی بودن و گستره ارزیابی شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q027",
+          "section": "انحراف‌ها و نتیجه‌گیری",
+          "text_fa": "آیا پاسخ مدیریت و شواهد تکمیلی مستقل بررسی شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q028",
+          "section": "انحراف‌ها و نتیجه‌گیری",
+          "text_fa": "آیا کنترل جبرانی واقعاً اجرا و جداگانه آزمون شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q029",
+          "section": "انحراف‌ها و نتیجه‌گیری",
+          "text_fa": "آیا اثر انحراف بر ارزیابی ریسک کنترل و برنامه آزمون ماهوی تعیین شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL04-Q030",
+          "section": "انحراف‌ها و نتیجه‌گیری",
+          "text_fa": "آیا نتیجه اتکا یا عدم اتکا و اثر آن بر رسیدگی‌ها مستند و بازبینی شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        }
+      ]
+    },
+    {
+      "id": "SAL-CL05",
+      "title_fa": "آزمون‌های محتوا",
+      "version": "1.0",
+      "question_count": 36,
+      "content_status": "RECONSTRUCTED_FROM_APPROVED_STRUCTURE",
+      "sections": [
+        "طراحی آزمون محتوا",
+        "آزمون جزئیات فروش و درآمد",
+        "برگشت و تخفیف",
+        "آزمون مطالبات",
+        "ECL و دریافت‌ها",
+        "روش‌های تحلیلی ماهوی",
+        "جمع‌بندی"
+      ],
+      "questions": [
+        {
+          "id": "SAL-CL05-Q001",
+          "section": "طراحی آزمون محتوا",
+          "text_fa": "هدف هر روش رسیدگی و ریسک/ادعای مورد پوشش مشخص شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q002",
+          "section": "طراحی آزمون محتوا",
+          "text_fa": "آیا آزمون جزئیات از روش تحلیلی ماهوی تفکیک شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q003",
+          "section": "طراحی آزمون محتوا",
+          "text_fa": "آیا جامعه و منبع داده برای آزمون کامل و قابل اتکا هستند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q004",
+          "section": "طراحی آزمون محتوا",
+          "text_fa": "آیا معیار انتخاب نمونه، حجم نمونه و آستانه تحریف مستند شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q005",
+          "section": "طراحی آزمون محتوا",
+          "text_fa": "آیا زمان‌بندی آزمون و نیاز به رسیدگی بین‌دوره‌ای توجیه شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q006",
+          "section": "طراحی آزمون محتوا",
+          "text_fa": "آیا نمونه ثبت‌های فروش به قرارداد و سفارش معتبر ردیابی شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q007",
+          "section": "آزمون جزئیات فروش و درآمد",
+          "text_fa": "آیا تحویل کالا یا ارائه خدمت با مدرک مستقل اثبات شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q008",
+          "section": "آزمون جزئیات فروش و درآمد",
+          "text_fa": "آیا قیمت، مقدار، تخفیف، مالیات و ارز با اسناد مبنا تطبیق داده شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q009",
+          "section": "آزمون جزئیات فروش و درآمد",
+          "text_fa": "آیا تاریخ شناسایی درآمد با انتقال کنترل یا ایفای تعهد سازگار است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q010",
+          "section": "آزمون جزئیات فروش و درآمد",
+          "text_fa": "آیا ثبت‌های دستی و ثبت‌های با کاربران/زمان غیرعادی بررسی شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q011",
+          "section": "آزمون جزئیات فروش و درآمد",
+          "text_fa": "آیا کامل بودن فروش از اسناد حمل یا خدمت به دفتر فروش آزمون شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q012",
+          "section": "برگشت و تخفیف",
+          "text_fa": "آیا برگشت‌ها و یادداشت‌های اعتباری پس از دوره بررسی شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q013",
+          "section": "برگشت و تخفیف",
+          "text_fa": "آیا برآورد حق برگشت با داده تاریخی و شرایط جاری مقایسه شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q014",
+          "section": "برگشت و تخفیف",
+          "text_fa": "آیا تخفیف‌ها، پاداش‌ها و مشوق‌ها با قرارداد و مجوز تطبیق داده شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q015",
+          "section": "برگشت و تخفیف",
+          "text_fa": "آیا توافق‌های جانبی و شرایط خارج از صورتحساب بررسی شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q016",
+          "section": "برگشت و تخفیف",
+          "text_fa": "آیا مبالغ پرداختنی به مشتری به‌درستی شناسایی و طبقه‌بندی شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q017",
+          "section": "آزمون مطالبات",
+          "text_fa": "آیا مانده‌های بااهمیت و غیرعادی برای تأییدیه یا روش جایگزین انتخاب شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q018",
+          "section": "آزمون مطالبات",
+          "text_fa": "آیا تأییدیه‌ها مستقیماً تحت کنترل حسابرس ارسال و دریافت شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q019",
+          "section": "آزمون مطالبات",
+          "text_fa": "آیا مغایرت تأییدیه‌ها و عدم پاسخ با شواهد جایگزین رسیدگی شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q020",
+          "section": "آزمون مطالبات",
+          "text_fa": "آیا دریافت‌های بعد از تاریخ گزارشگری به مانده مطالبات ردیابی شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q021",
+          "section": "آزمون مطالبات",
+          "text_fa": "آیا مطالبات قدیمی، مورد اختلاف یا وابسته جداگانه ارزیابی شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q022",
+          "section": "ECL و دریافت‌ها",
+          "text_fa": "آیا روش‌شناسی و بخش‌بندی پرتفوی ECL متناسب با ریسک اعتباری است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q023",
+          "section": "ECL و دریافت‌ها",
+          "text_fa": "آیا داده‌های تاریخی، شرایط جاری و اطلاعات آینده‌نگر قابل اتکا هستند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q024",
+          "section": "ECL و دریافت‌ها",
+          "text_fa": "آیا مفروضات، نرخ‌های نکول و سناریوها بازبینی شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q025",
+          "section": "ECL و دریافت‌ها",
+          "text_fa": "آیا محاسبه ECL و تعدیلات مدیریتی مجدداً محاسبه شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q026",
+          "section": "ECL و دریافت‌ها",
+          "text_fa": "آیا دریافت‌های بانکی با دفتر دریافت و حساب مشتری تطبیق دارند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q027",
+          "section": "روش‌های تحلیلی ماهوی",
+          "text_fa": "آیا انتظار مستقل حسابرس برای درآمد یا حاشیه سود تعیین شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q028",
+          "section": "روش‌های تحلیلی ماهوی",
+          "text_fa": "آیا منبع داده، کامل بودن، صحت و تفکیک‌پذیری داده‌ها آزمون شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q029",
+          "section": "روش‌های تحلیلی ماهوی",
+          "text_fa": "آیا سطح دقت انتظار و آستانه اختلاف پیش از مقایسه تعیین شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q030",
+          "section": "روش‌های تحلیلی ماهوی",
+          "text_fa": "آیا مقدار واقعی با انتظار مقایسه و واریانس محاسبه شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q031",
+          "section": "روش‌های تحلیلی ماهوی",
+          "text_fa": "آیا اختلاف‌های فراتر از آستانه با شواهد مستقل پیگیری شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q032",
+          "section": "جمع‌بندی",
+          "text_fa": "آیا تحریف قطعی، تحریف تعمیم‌یافته نمونه و برآورد تحریف جدا ثبت شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q033",
+          "section": "جمع‌بندی",
+          "text_fa": "آیا تحریف‌های اصلاح‌شده و اصلاح‌نشده تجمیع و با اهمیت مقایسه شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q034",
+          "section": "جمع‌بندی",
+          "text_fa": "آیا شواهد کافی و مناسب برای هر ادعای بااهمیت کسب شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q035",
+          "section": "جمع‌بندی",
+          "text_fa": "آیا محدودیت دامنه، عدم‌قطعیت یا نیاز به روش تکمیلی مستند شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL05-Q036",
+          "section": "جمع‌بندی",
+          "text_fa": "آیا نتیجه آزمون‌ها توسط بازبین واجد صلاحیت بررسی و تأیید شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        }
+      ]
+    },
+    {
+      "id": "SAL-CL06",
+      "title_fa": "تکمیل و افشا",
+      "version": "1.0",
+      "question_count": 30,
+      "content_status": "RECONSTRUCTED_FROM_APPROVED_STRUCTURE",
+      "sections": [
+        "تکمیل شواهد",
+        "تحریف‌ها",
+        "رویدادهای بعد دوره و تداوم فعالیت",
+        "اشخاص وابسته",
+        "ارائه و افشا",
+        "جمع‌بندی و گزارشگری"
+      ],
+      "questions": [
+        {
+          "id": "SAL-CL06-Q001",
+          "section": "تکمیل شواهد",
+          "text_fa": "آیا همه روش‌های برنامه‌ریزی‌شده اجرا یا عدم اجرای آنها توجیه شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q002",
+          "section": "تکمیل شواهد",
+          "text_fa": "آیا شواهد کافی و مناسب برای ادعاهای بااهمیت درآمد و مطالبات وجود دارد؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q003",
+          "section": "تکمیل شواهد",
+          "text_fa": "آیا اسناد بیرونی از نظر اصالت و قابلیت اتکا ارزیابی شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q004",
+          "section": "تکمیل شواهد",
+          "text_fa": "آیا مغایرت‌ها و شواهد متناقض حل‌وفصل و مستند شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q005",
+          "section": "تکمیل شواهد",
+          "text_fa": "آیا محدودیت دسترسی به مدارک یا دامنه رسیدگی ارزیابی شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q006",
+          "section": "تحریف‌ها",
+          "text_fa": "آیا همه تحریف‌های شناسایی‌شده، مستقل از اصلاح یا عدم اصلاح، ثبت شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q007",
+          "section": "تحریف‌ها",
+          "text_fa": "آیا تحریف‌های واقعی، قضاوتی و تعمیم‌یافته از نمونه تفکیک شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q008",
+          "section": "تحریف‌ها",
+          "text_fa": "آیا علت ریشه‌ای تحریف‌ها و احتمال موارد مشابه ارزیابی شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q009",
+          "section": "تحریف‌ها",
+          "text_fa": "آیا اثر تحریف‌ها بر سایر حساب‌ها، ادعاها و افشاها بررسی شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q010",
+          "section": "تحریف‌ها",
+          "text_fa": "آیا تحریف‌های اصلاح‌نشده منفرد و تجمیعی با اهمیت مقایسه شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q011",
+          "section": "رویدادهای بعد دوره و تداوم فعالیت",
+          "text_fa": "آیا برگشت‌ها، اختلاف‌ها و دریافت‌های بااهمیت پس از تاریخ گزارشگری بررسی شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q012",
+          "section": "رویدادهای بعد دوره و تداوم فعالیت",
+          "text_fa": "آیا رویدادهای بعد از دوره مستلزم تعدیل یا افشا شناسایی شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q013",
+          "section": "رویدادهای بعد دوره و تداوم فعالیت",
+          "text_fa": "آیا نشانه‌های تردید نسبت به وصول مطالبات یا تداوم فعالیت بررسی شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q014",
+          "section": "رویدادهای بعد دوره و تداوم فعالیت",
+          "text_fa": "آیا مکاتبات حقوقی، دعاوی و اختلاف‌های قراردادی بررسی شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q015",
+          "section": "رویدادهای بعد دوره و تداوم فعالیت",
+          "text_fa": "آیا اطلاعات تا تاریخ گزارش حسابرس به‌روزرسانی شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q016",
+          "section": "اشخاص وابسته",
+          "text_fa": "آیا فهرست اشخاص وابسته و تغییرات آن اخذ و با داده‌های فروش تطبیق داده شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q017",
+          "section": "اشخاص وابسته",
+          "text_fa": "آیا معاملات با اشخاص وابسته از نظر مجوز، شرایط و افشا بررسی شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q018",
+          "section": "اشخاص وابسته",
+          "text_fa": "آیا معاملات غیرمتعارف با طرف‌های ناشناخته بررسی شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q019",
+          "section": "اشخاص وابسته",
+          "text_fa": "آیا مانده‌ها و شرایط تسویه اشخاص وابسته تأیید و افشا شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q020",
+          "section": "اشخاص وابسته",
+          "text_fa": "آیا درآمد بر اساس چارچوب گزارشگری طبقه‌بندی شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q021",
+          "section": "ارائه و افشا",
+          "text_fa": "آیا تعهدات عملکردی و زمان ایفای آنها به‌درستی افشا شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q022",
+          "section": "ارائه و افشا",
+          "text_fa": "آیا مانده دارایی قرارداد، بدهی قرارداد و مطالبات تفکیک و ارائه شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q023",
+          "section": "ارائه و افشا",
+          "text_fa": "آیا قضاوت‌ها و برآوردهای مهم مربوط به درآمد افشا شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q024",
+          "section": "ارائه و افشا",
+          "text_fa": "آیا تمرکز مشتریان، ریسک اعتباری و معاملات وابسته افشا شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q025",
+          "section": "ارائه و افشا",
+          "text_fa": "آیا افشای مالیات و عوارض، معاملات ارزی و تعهدات ضمانت کامل است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q026",
+          "section": "جمع‌بندی و گزارشگری",
+          "text_fa": "آیا نتیجه چرخه از نتیجه کل صورت‌های مالی و اظهارنظر حسابرس تفکیک شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q027",
+          "section": "جمع‌بندی و گزارشگری",
+          "text_fa": "آیا وضعیت تکمیل چرخه و موارد حل‌نشده به‌درستی مشخص شده است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q028",
+          "section": "جمع‌بندی و گزارشگری",
+          "text_fa": "آیا نارسایی‌های کنترل داخلی به سطح مناسب مدیریت گزارش شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q029",
+          "section": "جمع‌بندی و گزارشگری",
+          "text_fa": "آیا نتیجه‌گیری با شواهد، تحریف‌ها و ارزیابی ریسک سازگار است؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        },
+        {
+          "id": "SAL-CL06-Q030",
+          "section": "جمع‌بندی و گزارشگری",
+          "text_fa": "آیا کاربرگ‌ها، پیوند شواهد و نتیجه‌گیری‌ها توسط مسئول بازبینی شده‌اند؟",
+          "response_type": "YES_NO_NA_WITH_COMMENT",
+          "evidence_required": true,
+          "follow_up_trigger": null
+        }
+      ]
+    }
+  ],
+  "assessment_fields": {
+    "control_assessment": [
+      "existence_assessment",
+      "design_assessment",
+      "implementation_assessment",
+      "operating_effectiveness_assessment"
+    ],
+    "test_status": [
+      "NOT_STARTED",
+      "IN_PROGRESS",
+      "COMPLETED"
+    ],
+    "test_result": [
+      "COMPLETED_NO_EXCEPTION",
+      "EXCEPTION_IDENTIFIED",
+      "MISSTATEMENT_IDENTIFIED",
+      "FURTHER_PROCEDURES_REQUIRED",
+      "INSUFFICIENT_EVIDENCE",
+      "NOT_APPLICABLE"
+    ],
+    "control_conclusion": [
+      "EFFECTIVE",
+      "INEFFECTIVE",
+      "NOT_TESTED",
+      "NOT_RELIED_UPON"
+    ],
+    "cycle_conclusion": [
+      "SATISFACTORY",
+      "SATISFACTORY_WITH_EXCEPTIONS",
+      "UNSATISFACTORY",
+      "INCONCLUSIVE",
+      "INSUFFICIENT_EVIDENCE",
+      "NOT_COMPLETED"
+    ]
+  },
+  "test_record_fields": [
+    "test_id",
+    "risk_id",
+    "control_id",
+    "assertion_id",
+    "population_description",
+    "population_source",
+    "population_size",
+    "population_reliability",
+    "sampling_method",
+    "sampling_unit",
+    "sample_size",
+    "selection_basis",
+    "period_from",
+    "period_to",
+    "evidence_refs",
+    "exceptions_count",
+    "management_response",
+    "auditor_conclusion",
+    "reviewer_comment",
+    "review_status"
+  ],
+  "substantive_analytics_fields": [
+    "expected_value",
+    "acceptable_difference",
+    "actual_value",
+    "variance",
+    "variance_investigation",
+    "data_reliability",
+    "auditor_conclusion"
+  ],
+  "evidence_fields": [
+    "evidence_type",
+    "evidence_date",
+    "source",
+    "prepared_by",
+    "received_by",
+    "test_reference",
+    "authenticity_assessment",
+    "reliability_assessment",
+    "file_reference"
+  ],
+  "snapshot_policy": {
+    "engagement_snapshot_required": true,
+    "freeze_versions": [
+      "risk",
+      "control",
+      "checklist",
+      "procedure",
+      "mapping"
+    ],
+    "library_updates_mutate_engagement": false,
+    "retain_retired_content": true
+  },
+  "standards_register": [
+    {
+      "ref": "IFRS 15",
+      "issuer": "IASB",
+      "subject": "Revenue from Contracts with Customers",
+      "status": "CURRENT_SUBJECT_TO_LOCAL_ADOPTION",
+      "source_url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/"
+    },
+    {
+      "ref": "IFRS 9",
+      "issuer": "IASB",
+      "subject": "Financial Instruments and expected credit losses",
+      "status": "CURRENT_SUBJECT_TO_LOCAL_ADOPTION",
+      "source_url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/"
+    },
+    {
+      "ref": "IAS 21",
+      "issuer": "IASB",
+      "subject": "The Effects of Changes in Foreign Exchange Rates",
+      "status": "CURRENT_SUBJECT_TO_LOCAL_ADOPTION"
+    },
+    {
+      "ref": "IAS 24",
+      "issuer": "IASB",
+      "subject": "Related Party Disclosures",
+      "status": "CURRENT_SUBJECT_TO_LOCAL_ADOPTION"
+    },
+    {
+      "ref": "ISA 240 (Revised)",
+      "issuer": "IAASB",
+      "subject": "The Auditor's Responsibilities Relating to Fraud",
+      "status": "EFFECTIVE_FOR_PERIODS_BEGINNING_ON_OR_AFTER_2026-12-15"
+    },
+    {
+      "ref": "ISA 315 (Revised 2019)",
+      "issuer": "IAASB",
+      "subject": "Identifying and Assessing the Risks of Material Misstatement",
+      "status": "CURRENT"
+    },
+    {
+      "ref": "ISA 330",
+      "issuer": "IAASB",
+      "subject": "The Auditor's Responses to Assessed Risks",
+      "status": "CURRENT"
+    },
+    {
+      "ref": "ISA 500",
+      "issuer": "IAASB",
+      "subject": "Audit Evidence",
+      "status": "CURRENT"
+    },
+    {
+      "ref": "ISA 530",
+      "issuer": "IAASB",
+      "subject": "Audit Sampling",
+      "status": "CURRENT"
+    },
+    {
+      "ref": "ISA 550",
+      "issuer": "IAASB",
+      "subject": "Related Parties",
+      "status": "CURRENT"
+    },
+    {
+      "ref": "Iran Accounting Standard 43",
+      "issuer": "Audit Organization of Iran",
+      "subject": "Revenue from Contracts with Customers",
+      "status": "EFFECTIVE_DATE_REQUIRES_OFFICIAL_CONFIRMATION",
+      "note": "Conflicting secondary-source dates exist; verify official promulgation before setting an effective date."
+    }
+  ],
+  "validation_notes": [
+    "Draft seed; paragraph-level citations and local adoption dates require validation before publication.",
+    "CL01 is reconstructed from the approved 22-question structure because the verbatim source was not present in the implementation context.",
+    "CL02-CL06 are reconstructed from the approved scope and quality requirements; reconcile with the approved master wording before release.",
+    "Risk/control mappings are suggested many-to-many links and require professional review.",
+    "No universal sample size is prescribed; determine it from risk, population, frequency, expected deviation and planned reliance.",
+    "A checklist response or absence of exceptions alone is not sufficient appropriate audit evidence or a basis for a clean opinion."
+  ]
+}
