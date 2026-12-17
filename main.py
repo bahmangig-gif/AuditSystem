@@ -11,7 +11,7 @@ def main():
     parser.add_argument(
         "--revenue-library",
         action="store_true",
-        help="Launch the standalone Revenue, Sales and Receivables audit library",
+        help="Launch the standalone AuditPro audit library and workpaper workspace",
     )
     args = parser.parse_args()
 
