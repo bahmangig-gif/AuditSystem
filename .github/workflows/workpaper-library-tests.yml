@@ -1,0 +1,28 @@
+name: Workpaper library integration tests
+
+on:
+  push:
+    branches: [feature/auditpro-workpapers-integration]
+  pull_request:
+    branches: [main]
+
+jobs:
+  workpaper-library:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile changed application modules
+        run: python -m py_compile main.py database/migrations.py services/workpaper_library_service.py ui/workpaper_library_view.py ui/revenue_sales_library_app.py
+      - name: Run workpaper catalog and project-scope tests
+        run: python -m unittest discover -s tests -p "test_workpaper_library_service.py" -v
+      - name: Run existing planning and library regression tests
+        run: |
+          python -m unittest discover -s tests -p "test_planning_integration_service.py" -v
+          python -m unittest discover -s tests -p "test_revenue_sales_library_service.py" -v
+      - name: Install virtual display
+        run: sudo apt-get update && sudo apt-get install -y xvfb
+      - name: Run standalone UI smoke test
+        run: xvfb-run -a python -m unittest discover -s tests -p "test_workpaper_library_ui.py" -v
