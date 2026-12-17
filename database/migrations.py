@@ -22,6 +22,16 @@ WORKPAPER_COLUMNS = {
     "approved_by_member_id": "INTEGER",
     "reviewed_at": "TEXT",
     "approved_at": "TEXT",
+    "template_code": "TEXT",
+    "domain": "TEXT NOT NULL DEFAULT ''",
+    "test_type": "TEXT NOT NULL DEFAULT ''",
+    "assertions_json": "TEXT NOT NULL DEFAULT '[]'",
+    "sampling_json": "TEXT NOT NULL DEFAULT '{}'",
+    "evidence_notes": "TEXT NOT NULL DEFAULT ''",
+    "management_response": "TEXT NOT NULL DEFAULT ''",
+    "preparer": "TEXT NOT NULL DEFAULT ''",
+    "reviewer": "TEXT NOT NULL DEFAULT ''",
+    "conclusion": "TEXT NOT NULL DEFAULT ''",
 }
 
 FINDING_COLUMNS = {
@@ -1427,6 +1437,67 @@ def migrate_versioned_audit_library(conn):
             BEGIN SELECT RAISE(ABORT, '{table} is immutable; history cannot be deleted'); END""")
 
 
+def migrate_workpaper_library(conn):
+    """Add a reusable workpaper catalog and project-scoped workpaper completion fields."""
+    add_missing_columns(conn, "workpapers", {
+        "template_code": "TEXT",
+        "domain": "TEXT NOT NULL DEFAULT ''",
+        "test_type": "TEXT NOT NULL DEFAULT ''",
+        "assertions_json": "TEXT NOT NULL DEFAULT '[]'",
+        "sampling_json": "TEXT NOT NULL DEFAULT '{}'",
+        "evidence_notes": "TEXT NOT NULL DEFAULT ''",
+        "management_response": "TEXT NOT NULL DEFAULT ''",
+        "preparer": "TEXT NOT NULL DEFAULT ''",
+        "reviewer": "TEXT NOT NULL DEFAULT ''",
+        "conclusion": "TEXT NOT NULL DEFAULT ''",
+    })
+    conn.execute("""CREATE TABLE IF NOT EXISTS workpaper_template_catalog (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        template_code TEXT NOT NULL UNIQUE,
+        domain TEXT NOT NULL DEFAULT '',
+        test_type TEXT NOT NULL DEFAULT '',
+        title TEXT NOT NULL,
+        procedure TEXT NOT NULL DEFAULT '',
+        assertions_json TEXT NOT NULL DEFAULT '[]',
+        sampling_json TEXT NOT NULL DEFAULT '{}',
+        is_active INTEGER NOT NULL DEFAULT 1,
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )""")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_workpaper_template_search ON workpaper_template_catalog(is_active,domain,test_type,title)")
+    conn.execute("""CREATE TABLE IF NOT EXISTS workpaper_template_history (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        template_id INTEGER NOT NULL,
+        template_code TEXT NOT NULL,
+        action TEXT NOT NULL,
+        before_json TEXT,
+        after_json TEXT NOT NULL,
+        actor TEXT NOT NULL DEFAULT '',
+        content_hash TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )""")
+    conn.execute("""CREATE TABLE IF NOT EXISTS project_workpaper_history (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        project_id INTEGER NOT NULL,
+        workpaper_id INTEGER NOT NULL,
+        action TEXT NOT NULL,
+        before_json TEXT,
+        after_json TEXT,
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )""")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_project_workpaper_history ON project_workpaper_history(project_id,workpaper_id,id)")
+    conn.execute("""CREATE UNIQUE INDEX IF NOT EXISTS idx_workpapers_project_template
+        ON workpapers(project_id,template_code)
+        WHERE template_code IS NOT NULL AND TRIM(template_code) <> ''""")
+    for table in ("workpaper_template_history", "project_workpaper_history"):
+        conn.execute(f"""CREATE TRIGGER IF NOT EXISTS trg_{table}_no_update
+            BEFORE UPDATE ON {table}
+            BEGIN SELECT RAISE(ABORT, '{table} is append-only'); END""")
+        conn.execute(f"""CREATE TRIGGER IF NOT EXISTS trg_{table}_no_delete
+            BEFORE DELETE ON {table}
+            BEGIN SELECT RAISE(ABORT, '{table} is append-only'); END""")
+
+
 def ensure_schema(db_path=None):
     """Initialize and migrate the selected database; defaults to app database."""
     with connect(db_path or DATABASE_PATH) as conn:
@@ -1435,6 +1506,7 @@ def ensure_schema(db_path=None):
         migrate_audit_entity_and_permanent_files(conn)
         migrate_project_archive(conn)
         migrate_workpapers(conn)
+        migrate_workpaper_library(conn)
         migrate_findings(conn)
         create_team_tables(conn)
         create_team_communication_tables(conn)
