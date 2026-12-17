@@ -1,9 +1,4 @@
-"""Standalone desktop entry point for the versioned revenue audit library.
-
-This launch mode deliberately avoids importing legacy.audit_app because the
-repository currently lacks its historical ui.views mixins. It uses the same
-SQLite database, application service and library view as the integrated app.
-"""
+"""Standalone desktop entry point for AuditPro's audit libraries and workpapers."""
 from __future__ import annotations
 
 import tkinter as tk
@@ -13,6 +8,7 @@ from config.settings import DATABASE_PATH
 from database.connection import connect
 from database.migrations import ensure_schema
 from ui.revenue_sales_library_view import RevenueSalesLibraryView
+from ui.workpaper_library_view import WorkpaperLibraryView
 
 
 class RevenueSalesLibraryApp:
@@ -21,7 +17,7 @@ class RevenueSalesLibraryApp:
         self.db_path = str(db_path or DATABASE_PATH)
         ensure_schema(self.db_path)
 
-        root.title("AuditPro — کتابخانه حسابرسی فروش و درآمد")
+        root.title("AuditPro — کتابخانه حسابرسی و کاربرگ‌ها")
         root.geometry("1440x900")
         root.minsize(1050, 680)
         root.columnconfigure(0, weight=1)
@@ -47,12 +43,24 @@ class RevenueSalesLibraryApp:
 
         self.project_ids = {}
         self.active_project_id = None
+        self.tabs = ttk.Notebook(root)
+        self.tabs.grid(row=1, column=0, sticky="nsew", padx=8, pady=6)
+        library_tab = ttk.Frame(self.tabs)
+        workpaper_tab = ttk.Frame(self.tabs)
+        self.tabs.add(library_tab, text="کتابخانه ریسک و کنترل")
+        self.tabs.add(workpaper_tab, text="کاربرگ‌های حسابرسی")
         self.library = RevenueSalesLibraryView(
-            root,
+            library_tab,
             db_path=self.db_path,
             project_id_provider=lambda: self.active_project_id,
         )
-        self.library.grid(row=1, column=0, sticky="nsew")
+        self.library.pack(fill="both", expand=True)
+        self.workpapers = WorkpaperLibraryView(
+            workpaper_tab,
+            db_path=self.db_path,
+            project_id_provider=lambda: self.active_project_id,
+        )
+        self.workpapers.pack(fill="both", expand=True)
         self._load_projects()
 
     def _load_projects(self):
@@ -77,9 +85,11 @@ class RevenueSalesLibraryApp:
         else:
             self.project_var.set("")
             self.active_project_id = None
+        self.workpapers.refresh()
 
     def _on_project_selected(self, _event=None):
         self.active_project_id = self.project_ids.get(self.project_var.get())
+        self.workpapers.refresh()
 
     def _create_project(self):
         dialog = tk.Toplevel(self.root)
@@ -117,6 +127,7 @@ class RevenueSalesLibraryApp:
                         self.project_var.set(label)
                         self.active_project_id = new_id
                         break
+                self.workpapers.refresh()
             except Exception as exc:
                 messagebox.showerror("خطا در ایجاد پرونده", str(exc), parent=dialog)
 
